@@ -1,0 +1,4 @@
+Task: Implement client-side ChestLogConfigScreen and /chestlog config command on Fabric
+Summary: Created ChestLogConfigScreen with 4 categorized tabs (Alerts, Tracked Items, General, Web) featuring custom text EditBox fields, toggles, steppers, and save action. Registered client receiver in ChestLoggerClient and added /chestlog config [reload|get|set] in ChestLoggerCommands.
+Files: chestlogger-fabric/src/main/java/com/chestlogger/client/gui/ChestLogConfigScreen.java, chestlogger-fabric/src/main/java/com/chestlogger/client/ChestLoggerClient.java, chestlogger-fabric/src/main/java/com/chestlogger/command/ChestLoggerCommands.java
+Why: Delivers the 100% custom, zero-dependency Fabric in-game configuration GUI.
