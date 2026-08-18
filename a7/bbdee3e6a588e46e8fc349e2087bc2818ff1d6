@@ -1,0 +1,4 @@
+Task: Refactor ChestLogProvenanceScreen.java
+Summary: Implemented formatActionName mapping long enum constants to friendly labels (Shift Extract, Hopper Out, etc.), formatted confidence badges concisely ([EXACT], [HIGH], [PROB]), and rebalanced column X coordinates to eliminate text collisions.
+Files: chestlogger-fabric/src/main/java/com/chestlogger/client/gui/ChestLogProvenanceScreen.java
+Why: Resolves visual overlap bug in the in-game Item Provenance Screen on Fabric.
