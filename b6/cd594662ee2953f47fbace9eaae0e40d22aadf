@@ -1,0 +1,4 @@
+Task: Write unit tests for ChestLogProvenancePayload codec
+Summary: Created ChestLogProvenancePayloadTest testing roundtrip StreamCodec encoding and decoding of provenance graph payloads and nested ProvenanceDisplayNodes.
+Files: chestlogger-fabric/src/test/java/com/chestlogger/network/ChestLogProvenancePayloadTest.java
+Why: TDD Red Phase for Phase 2 of repo_cleanup_and_custom_gui_audit_20260818.
