@@ -1,0 +1,4 @@
+Task: Write unit tests for ChestLogConfigPayload and ChestLogConfigUpdatePayload codecs
+Summary: Created ChestLogConfigPayloadTest with unit tests verifying roundtrip StreamCodec encoding/decoding of serverbound and clientbound configuration payloads with all fields.
+Files: chestlogger-fabric/src/test/java/com/chestlogger/network/ChestLogConfigPayloadTest.java
+Why: TDD Red Phase for Phase 2 of custom_config_gui_20260818.
