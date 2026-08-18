@@ -1,0 +1,4 @@
+Task: Implement client-side ChestLogProvenanceScreen and command dispatch
+Summary: Built 100% custom, zero-dependency ChestLogProvenanceScreen for Fabric clients with step cards, confidence badges, timestamps, coordinates, and delta icons. Registered client receiver in ChestLoggerClient and wired /chestlog trace command to dispatch ChestLogProvenancePayload.
+Files: chestlogger-fabric/src/main/java/com/chestlogger/client/gui/ChestLogProvenanceScreen.java, chestlogger-fabric/src/main/java/com/chestlogger/client/ChestLoggerClient.java, chestlogger-fabric/src/main/java/com/chestlogger/command/ChestLoggerCommands.java
+Why: Provides visual chain-of-custody GUI parity on Fabric with zero third-party dependencies.
