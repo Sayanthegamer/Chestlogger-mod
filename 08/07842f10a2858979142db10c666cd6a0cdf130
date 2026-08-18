@@ -1,0 +1,4 @@
+Task: Overhaul ChestLogConfigScreen.java visual structure
+Summary: Added dark container background panel with border, header banner, and dividers; added explicit descriptive text labels on the left of all text boxes, toggles, and steppers across all 4 tabs; aligned footer Save & Cancel buttons.
+Files: chestlogger-fabric/src/main/java/com/chestlogger/client/gui/ChestLogConfigScreen.java
+Why: Eliminates transparent floating widgets and adds clear field labels to the in-game config GUI on Fabric.
