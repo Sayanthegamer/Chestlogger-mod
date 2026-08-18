@@ -1,0 +1,4 @@
+Task: Implement UNCLAIMED_NATURAL and unowned container gating in SmartTheftEvaluator
+Summary: Added UNCLAIMED_NATURAL enum value to IncidentClassification, updated SmartTheftEvaluator evaluate and classify to suppress alerts and bypass raid burst velocity recording when ownerUuid is null, and updated DiscordEmbedBuilder.
+Files: chestlogger-common/src/main/java/com/chestlogger/security/IncidentClassification.java, chestlogger-common/src/main/java/com/chestlogger/security/SmartTheftEvaluator.java, chestlogger-common/src/main/java/com/chestlogger/alert/DiscordEmbedBuilder.java
+Why: Resolves false positive theft/raid alerts when players loot world-gen natural containers.
