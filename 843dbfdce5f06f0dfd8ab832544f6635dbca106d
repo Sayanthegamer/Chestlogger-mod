@@ -1,0 +1,4 @@
+Task: Write failing unit tests for UNCLAIMED_NATURAL classification and unowned raid burst suppression
+Summary: Added failing unit tests in SmartTheftEvaluatorTest validating UNCLAIMED_NATURAL classification and raid velocity tracker suppression when ownerUuid is null.
+Files: chestlogger-common/src/test/java/com/chestlogger/security/SmartTheftEvaluatorTest.java
+Why: TDD Red Phase requirement before implementing UNCLAIMED_NATURAL security gating.
