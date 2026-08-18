@@ -1,0 +1,4 @@
+Task: Write tests for Claim Commands and One-Click Trust actions
+Summary: Added TrustHttpApiTest testing POST /api/v1/trust, authentication checking, JSON payload validation, and GET /api/v1/trust lookups.
+Files: chestlogger-common/src/test/java/com/chestlogger/web/TrustHttpApiTest.java
+Why: TDD Red Phase for Phase 3 REST API trust actions.
