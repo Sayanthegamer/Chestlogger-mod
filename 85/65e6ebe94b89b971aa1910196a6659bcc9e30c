@@ -1,0 +1,4 @@
+Task: Implement PaperChestConfigView, PaperChatPromptManager, and /chestlog config commands
+Summary: Built custom 54-slot PaperChestConfigView with 4 categorized tabs (Alerts, Tracked Items, General, Web) and custom PaperChatPromptManager for typing Discord webhook URLs, item IDs, and ports in chat. Registered inventory listeners and /chestlog config [reload|get|set] commands.
+Files: chestlogger-paper/src/main/java/com/chestlogger/paper/PaperChestConfigView.java, chestlogger-paper/src/main/java/com/chestlogger/paper/PaperChatPromptManager.java, chestlogger-paper/src/main/java/com/chestlogger/paper/PaperChestConfigListener.java, chestlogger-paper/src/main/java/com/chestlogger/paper/ChestLoggerPlugin.java, chestlogger-paper/src/main/java/com/chestlogger/paper/PaperCommandExecutor.java
+Why: Delivers the 100% custom, zero-dependency Paper in-game configuration GUI.
