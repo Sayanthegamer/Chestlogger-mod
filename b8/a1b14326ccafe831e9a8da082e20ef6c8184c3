@@ -1,0 +1,4 @@
+Task: Implement Fabric network packet payloads and server packet handlers
+Summary: Implemented ChestLogConfigPayload (S2C) and ChestLogConfigUpdatePayload (C2S) with StreamCodecs, registered both payloads in ChestLogNetworking, and implemented the server packet receiver with OP/admin permission gating, atomic ConfigManager synchronization, and player feedback.
+Files: chestlogger-fabric/src/main/java/com/chestlogger/network/ChestLogConfigPayload.java, chestlogger-fabric/src/main/java/com/chestlogger/network/ChestLogConfigUpdatePayload.java, chestlogger-fabric/src/main/java/com/chestlogger/network/ChestLogNetworking.java
+Why: Enables secure client-server synchronization of in-game configuration state.
