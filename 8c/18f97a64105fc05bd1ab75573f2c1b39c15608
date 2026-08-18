@@ -1,0 +1,4 @@
+Task: Write unit tests for configuration hot-reloading and listener propagation
+Summary: Created ConfigHotReloadTest with 10 comprehensive test suites testing ConfigManager instantiation, defaults creation, atomic persistence, Alert/Web config mutation, listener notification propagation, disk reloading, and thread safety.
+Files: chestlogger-common/src/test/java/com/chestlogger/config/ConfigHotReloadTest.java
+Why: TDD Red Phase for Phase 1 of custom_config_gui_20260818.
