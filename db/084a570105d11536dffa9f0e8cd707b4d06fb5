@@ -1,0 +1,4 @@
+Task: Remove legacy root src directory and unreferenced leftover files
+Summary: Purged 97 obsolete, pre-modularization source and test files from the root /src/ directory and cleaned up orphaned test logs, maintaining full test suite 100% green across common, Fabric, and Paper submodules.
+Files: src/
+Why: Cleans obsolete legacy files and avoids developer confusion across multi-module architecture.
