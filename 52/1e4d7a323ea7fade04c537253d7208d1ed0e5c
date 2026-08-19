@@ -1,0 +1,17 @@
+Task: Fix rollback container persistence on Fabric and Paper servers (Phases 1-3)
+
+Summary: Implemented live container write-back for both Fabric and Paper platforms. The rollback mechanism was only mutating detached in-memory snapshots without writing items back to the actual Minecraft world containers.
+
+Changes:
+- NEW: FabricRollbackExecutor.java - Adapter pattern executor operating on live Container instances
+- NEW: FabricRollbackExecutorTest.java - TestMutator-based unit tests for Fabric executor
+- MODIFIED: ChestLoggerCommands.java - Refactored executeRollbackConfirm/Preview to use FabricRollbackExecutor + double-chest resolution
+- MODIFIED: PaperCommandExecutor.java - Fresh BlockState capture on sync thread, DoubleChestInventory detection
+- MODIFIED: PaperRollbackExecutor.java - Added container.update(true,true) flush, accepts Container instead of raw Inventory
+- NEW: PaperRollbackExecutorTest.java - Dynamic proxy mock verifying update(true,true) invocation
+
+Root causes fixed:
+1. Fabric: Detached ContainerSnapshot mutation replaced with live Container.setItem()/setChanged()
+2. Paper: Missing BlockState.update(true,true) added after inventory modification
+3. Both: Double-chest 54-slot resolution via ChestBlock.getContainer() and DoubleChestInventory
+4. Paper: Stale BlockState re-captured on sync thread after async query
