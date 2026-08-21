@@ -1,0 +1,5 @@
+Task Summary: Implement Paper /chestlog help and Command Parity Updates
+- Added case 'help' in PaperCommandExecutor.onCommand.
+- Implemented permission-aware sendHelp to display user-accessible commands to normal players and full commands to admins.
+- Added 'help' to onTabComplete for all players.
+- Verified all Paper tests pass.
