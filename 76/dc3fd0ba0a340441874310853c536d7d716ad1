@@ -1,0 +1,3 @@
+Task Summary: Write Unit Tests for Anti-Sniping Pre-Mod Container Claiming Scenarios
+- Added testPreExistingContainerClaimedByActiveUser, testPreExistingContainerBlocksStranger, testPreExistingContainerAllowsTrustedFriend, and testNullHistoryPasses to AntiSnipingGuardTest.java.
+- Verified all anti-sniping rules pass.
