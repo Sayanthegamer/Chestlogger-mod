@@ -1,0 +1,3 @@
+Task Summary: Write Unit Tests for fabric.mod.json Schema, Icon & Metadata Presence
+- Added FabricModMenuMetadataTest.java testing fabric.mod.json structure, icon registration, author attribution, contact/issue links, modmenu entrypoint, and PNG asset validity.
+- Confirmed Red phase failure.
