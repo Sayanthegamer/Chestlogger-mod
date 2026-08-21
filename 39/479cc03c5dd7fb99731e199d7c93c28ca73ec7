@@ -1,0 +1,3 @@
+Task Summary: Write Unit Tests for Mod Menu Entrypoint Resolution
+- Created FabricModMenuApiTest.java verifying ChestLoggerModMenu implements ModMenuApi and produces a valid ChestLogConfigScreen instance.
+- Confirmed Red phase.
