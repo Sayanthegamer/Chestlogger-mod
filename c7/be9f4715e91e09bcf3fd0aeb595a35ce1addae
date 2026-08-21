@@ -1,0 +1,5 @@
+Task Summary: Implement Fabric Root /chestlog Handler & Help Command
+- Registered .executes(...) handler on root /chestlog command.
+- Added executeRoot(...) dispatching to inspect toggle for OPs and permission-filtered help guide for regular players.
+- Added explicit /chestlog help subcommand node.
+- Verified all Fabric command tests pass.
