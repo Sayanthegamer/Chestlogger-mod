@@ -1,0 +1,5 @@
+Task Summary: Implement ChestLoggerModMenu and Register in fabric.mod.json
+- Added ModMenuApi & ConfigScreenFactory contracts.
+- Implemented ChestLoggerModMenu providing ChestLogConfigScreen factory.
+- Updated ChestLogConfigScreen with parent screen constructors and parent-aware onClose() callback.
+- Verified all unit and integration tests pass.
