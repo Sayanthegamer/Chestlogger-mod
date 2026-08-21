@@ -1,0 +1,3 @@
+Task Summary: Verify & Refine Anti-Sniping and Claim Feedback Messages
+- Fixed PaperCommandExecutor passing null trustManager to AntiSnipingGuard during single and mass claiming.
+- Verified all claim feedback and anti-sniping rejection reasons across Fabric and Paper.
