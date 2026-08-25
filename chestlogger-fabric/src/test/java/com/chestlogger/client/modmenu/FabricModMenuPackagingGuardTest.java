@@ -24,4 +24,20 @@ class FabricModMenuPackagingGuardTest {
                     .doesNotContain("chestlogger-fabric\\build\\classes\\java\\main");
         }
     }
+
+    @Test
+    @DisplayName("Build output directory must NOT contain com/terraformersmc package directory")
+    void testBuildDirectoryHasNoTerraformersmcPackage() {
+        URL resource = getClass().getClassLoader().getResource("com/chestlogger");
+        if (resource != null && "file".equals(resource.getProtocol())) {
+            java.io.File file = new java.io.File(resource.getFile());
+            java.io.File comDir = file.getParentFile();
+            if (comDir != null && comDir.exists()) {
+                java.io.File terraformersDir = new java.io.File(comDir, "terraformersmc");
+                assertThat(terraformersDir)
+                        .as("com/terraformersmc directory must NOT exist in build output")
+                        .doesNotExist();
+            }
+        }
+    }
 }
