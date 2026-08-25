@@ -26,10 +26,10 @@
 
 
 ## Phase 3: Paper 26.2 Parity & Inspection Air-Display Verification (`chestlogger-paper` & `chestlogger-common`)
-- [ ] Task: (TDD Red) Add integration test asserting double chest inspection does not produce 'air' entries
-  - [ ] Write tests asserting `QuerySessionManager` and `DisplayRecord` formatting with 54-slot transactions
-  - [ ] Write Paper double chest interaction test verifying events on both halves
-  - [ ] Confirm red phase
+- [x] Task: (TDD Red) Add integration test asserting double chest inspection does not produce 'air' entries 40292e8
+  - [x] Write tests asserting `QuerySessionManager` and `DisplayRecord` formatting with 54-slot transactions
+  - [x] Write Paper double chest interaction test verifying events on both halves
+  - [x] Confirm red phase
 - [ ] Task: (TDD Green) Verify and harden Paper & Common query handling
   - [ ] Validate `PaperChestEventListener` and `PaperHistoryGuiModel` for 54-slot double chest display
   - [ ] Ensure query sessions render real item names and slot numbers 0–53 without air placeholders
