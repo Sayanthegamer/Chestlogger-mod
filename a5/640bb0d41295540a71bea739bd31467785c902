@@ -1,0 +1,3 @@
+Task: Remove stub ModMenu API source files from chestlogger-fabric
+
+Deleted stub ModMenuApi.java and ConfigScreenFactory.java so that chestlogger-fabric only compiles against external Mod Menu API.
