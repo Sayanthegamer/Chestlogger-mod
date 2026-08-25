@@ -54,6 +54,14 @@ public final class FabricContainerContextResolver {
         );
     }
 
+    public static java.util.List<Long> resolvePositions(long primaryPackedPos, Long secondaryPackedPos) {
+        if (secondaryPackedPos != null) {
+            return java.util.List.of(primaryPackedPos, secondaryPackedPos);
+        }
+        return java.util.List.of(primaryPackedPos);
+    }
+
+
     /**
      * Resolves the ContainerContext from an opened menu and player state.
      */

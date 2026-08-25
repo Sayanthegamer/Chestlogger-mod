@@ -105,42 +105,53 @@ public abstract class HopperBlockEntityMixin {
             String actorName
     ) {
         String dimension = "minecraft:overworld";
-        long packedPos = 0L;
+        java.util.List<Long> targetPositions = new java.util.ArrayList<>();
         ActorType actorType = ActorType.HOPPER_BLOCK;
 
         if (container instanceof CompoundContainer compoundContainer) {
-            // Unwrap double chest container to primary block entity
+            // Unwrap double chest container to both block entities
             if (compoundContainer instanceof CompoundContainerAccessor acc) {
-                Container primary = acc.chestlogger$getContainer1();
-                if (primary instanceof BlockEntity be && be.getLevel() != null) {
-                    dimension = be.getLevel().dimension().identifier().toString();
-                    BlockPos pos = be.getBlockPos();
-                    packedPos = BlockPosUtil.pack(pos.getX(), pos.getY(), pos.getZ());
+                Container c1 = acc.chestlogger$getContainer1();
+                Container c2 = acc.chestlogger$getContainer2();
+                if (c1 instanceof BlockEntity be1 && be1.getLevel() != null) {
+                    dimension = be1.getLevel().dimension().identifier().toString();
+                    BlockPos p1 = be1.getBlockPos();
+                    targetPositions.add(BlockPosUtil.pack(p1.getX(), p1.getY(), p1.getZ()));
+                }
+                if (c2 instanceof BlockEntity be2) {
+                    BlockPos p2 = be2.getBlockPos();
+                    targetPositions.add(BlockPosUtil.pack(p2.getX(), p2.getY(), p2.getZ()));
                 }
             }
             actorType = ActorType.AUTOMATION;
         } else if (container instanceof BlockEntity blockEntity && blockEntity.getLevel() != null) {
             dimension = blockEntity.getLevel().dimension().identifier().toString();
             BlockPos pos = blockEntity.getBlockPos();
-            packedPos = BlockPosUtil.pack(pos.getX(), pos.getY(), pos.getZ());
+            targetPositions.add(BlockPosUtil.pack(pos.getX(), pos.getY(), pos.getZ()));
             actorType = (blockEntity instanceof HopperBlockEntity) ? ActorType.HOPPER_BLOCK : ActorType.AUTOMATION;
         } else if (container instanceof Entity entity) {
             dimension = entity.level().dimension().identifier().toString();
-            packedPos = BlockPosUtil.pack(entity.getBlockX(), entity.getBlockY(), entity.getBlockZ());
+            targetPositions.add(BlockPosUtil.pack(entity.getBlockX(), entity.getBlockY(), entity.getBlockZ()));
             actorType = ActorType.HOPPER_MINECART;
         } else if (container instanceof Hopper hopper) {
-            packedPos = BlockPosUtil.pack((int) hopper.getLevelX(), (int) hopper.getLevelY(), (int) hopper.getLevelZ());
+            targetPositions.add(BlockPosUtil.pack((int) hopper.getLevelX(), (int) hopper.getLevelY(), (int) hopper.getLevelZ()));
         }
 
-        ChestLoggerMod.getTracker().processTransaction(
-                pre,
-                post,
-                actionType,
-                actorType,
-                null,
-                actorName,
-                dimension,
-                packedPos
-        );
+        if (targetPositions.isEmpty()) {
+            targetPositions.add(0L);
+        }
+
+        for (Long pos : targetPositions) {
+            ChestLoggerMod.getTracker().processTransaction(
+                    pre,
+                    post,
+                    actionType,
+                    actorType,
+                    null,
+                    actorName,
+                    dimension,
+                    pos
+            );
+        }
     }
 }
