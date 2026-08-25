@@ -30,10 +30,10 @@
   - [x] Write tests asserting `QuerySessionManager` and `DisplayRecord` formatting with 54-slot transactions
   - [x] Write Paper double chest interaction test verifying events on both halves
   - [x] Confirm red phase
-- [ ] Task: (TDD Green) Verify and harden Paper & Common query handling
-  - [ ] Validate `PaperChestEventListener` and `PaperHistoryGuiModel` for 54-slot double chest display
-  - [ ] Ensure query sessions render real item names and slot numbers 0–53 without air placeholders
-  - [ ] Run `:chestlogger-common:test` and `:chestlogger-paper:test`
+- [x] Task: (TDD Green) Verify and harden Paper & Common query handling fd5d933
+  - [x] Validate `PaperChestEventListener` and `PaperHistoryGuiModel` for 54-slot double chest display
+  - [x] Ensure query sessions render real item names and slot numbers 0–53 without air placeholders
+  - [x] Run `:chestlogger-common:test` and `:chestlogger-paper:test`
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 4: Full Multi-Project Verification & End-to-End Build
