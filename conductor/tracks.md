@@ -58,6 +58,3 @@
 
 - [x] **Track: Heavy Repository Maintenance, Version Sync & Release Preparation (v2.6.0)**
   *Link: [./tracks/repo_maintenance_v260_20260820/index.md](./tracks/repo_maintenance_v260_20260820/index.md)*
-
-- [x] **Track: Fix ModMenuApi Classpath Conflict Crash on Game Launch**
-  *Link: [./tracks/modmenu_api_fix_20260826/index.md](./tracks/modmenu_api_fix_20260826/index.md)*
