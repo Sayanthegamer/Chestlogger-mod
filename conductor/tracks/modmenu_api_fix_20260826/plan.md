@@ -8,14 +8,14 @@
   - [x] Add `modCompileOnly "com.terraformersmc:modmenu:20.0.1"` (or matching Minecraft 26.2 Mod Menu API) dependency.
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) 3792e7b
 
-## Phase 2: Stub Removal & Clean Compilation (Green Phase)
+## Phase 2: Stub Removal & Clean Compilation (Green Phase) [checkpoint: 8bb1c83]
 - [x] Task: Remove stub ModMenu API source files from `chestlogger-fabric` a5640bb
   - [x] Delete `chestlogger-fabric/src/main/java/com/terraformersmc/modmenu/api/ModMenuApi.java`.
   - [x] Delete `chestlogger-fabric/src/main/java/com/terraformersmc/modmenu/api/ConfigScreenFactory.java`.
 - [x] Task: Verify `ChestLoggerModMenu` and update `FabricModMenuApiTest` 8bb1c83
   - [x] Ensure `ChestLoggerModMenu` compiles cleanly against the official `ModMenuApi` dependency.
   - [x] Update `FabricModMenuApiTest` to validate `ChestLogConfigScreen` factory creation with official types.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) 8bb1c83
 
 ## Phase 3: Build Verification & Quality Gate
 - [ ] Task: Comprehensive `./gradlew check` and Artifact Packaging Verification
