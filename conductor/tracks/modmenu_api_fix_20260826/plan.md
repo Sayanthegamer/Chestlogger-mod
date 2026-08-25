@@ -18,7 +18,7 @@
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) 8bb1c83
 
 ## Phase 3: Build Verification & Quality Gate
-- [ ] Task: Comprehensive `./gradlew check` and Artifact Packaging Verification
-  - [ ] Run full `./gradlew check` across all modules.
-  - [ ] Verify release jar artifact produces zero classpath conflicts on game launch.
+- [x] Task: Comprehensive `./gradlew check` and Artifact Packaging Verification 8bb1c83
+  - [x] Run full `./gradlew check` across all modules.
+  - [x] Verify release jar artifact produces zero classpath conflicts on game launch.
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
