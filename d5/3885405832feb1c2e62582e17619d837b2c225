@@ -1,0 +1,3 @@
+Task: (TDD Red) Add unit tests for double chest hopper automation transfers
+- Created FabricHopperDoubleChestIntegrationTest.java
+- Confirmed Red phase failure
