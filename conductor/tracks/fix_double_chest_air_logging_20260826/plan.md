@@ -1,10 +1,10 @@
 # Implementation Plan: Fix Double Chest Transaction Logging & Air Display Bug
 
 ## Phase 1: Fabric 26.2 Container Context Resolution & 54-Slot Mixin Tracking (`chestlogger-fabric`)
-- [ ] Task: (TDD Red) Create test fixtures and unit tests for Fabric double chest container context resolution
-  - [ ] Write tests simulating double chest `MenuProvider` and `CompoundContainer` menu opening
-  - [ ] Write tests verifying `ContainerContext` is populated with primary and secondary packed positions for double chests
-  - [ ] Verify tests fail before implementation
+- [x] Task: (TDD Red) Create test fixtures and unit tests for Fabric double chest container context resolution 2933343
+  - [x] Write tests simulating double chest `MenuProvider` and `CompoundContainer` menu opening
+  - [x] Write tests verifying `ContainerContext` is populated with primary and secondary packed positions for double chests
+  - [x] Verify tests fail before implementation
 - [ ] Task: (TDD Green) Fix `ServerPlayerMixin` and `AbstractContainerMenuMixin` for double chest support
   - [ ] Update `ServerPlayerMixin.openMenu` to inspect `player.containerMenu.slots` and resolve `CompoundContainer` (via `CompoundContainerAccessor`)
   - [ ] Ensure primary and secondary coordinates, dimension, and `ContainerType.CHEST` are properly assigned to `ContainerContext`
