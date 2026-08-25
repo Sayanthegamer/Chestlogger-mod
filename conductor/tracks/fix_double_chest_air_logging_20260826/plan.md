@@ -14,10 +14,10 @@
 
 
 ## Phase 2: Hopper Automation Dual-Coordinate Logging (`chestlogger-fabric`)
-- [ ] Task: (TDD Red) Add unit tests for double chest hopper automation transfers
-  - [ ] Write tests simulating hopper insertion and extraction on `CompoundContainer`
-  - [ ] Verify transaction entries are generated for both linked block positions
-  - [ ] Confirm test failure on existing implementation
+- [x] Task: (TDD Red) Add unit tests for double chest hopper automation transfers d538854
+  - [x] Write tests simulating hopper insertion and extraction on `CompoundContainer`
+  - [x] Verify transaction entries are generated for both linked block positions
+  - [x] Confirm test failure on existing implementation
 - [ ] Task: (TDD Green) Update `HopperBlockEntityMixin` for dual-coordinate recording
   - [ ] Modify `chestlogger$recordTransfer` to resolve both `container1` and `container2` coordinates when interacting with `CompoundContainer`
   - [ ] Emit transaction logs for both positions
