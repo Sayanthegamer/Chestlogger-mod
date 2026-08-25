@@ -8,6 +8,7 @@
 - **Mod Loader**: Fabric Loader 0.19.3
 - **Mod Ecosystem**: Fabric API (0.157.0+26.2 or newest compatible)
 - **Mapping Scheme**: Mojang Unobfuscated Official Mappings (no Yarn/Intermediary layer)
+- **Optional Integrations**: Mod Menu API (`com.terraformersmc:modmenu:20.0.1`) via `compileOnly` / TerraformersMC Maven with strict zero runtime class bundling
 
 ## Persistence, Serialization & Compression
 - **Storage Engine**: Custom Append-Only Binary Segmented Log Engine with Index Checkpointing
