@@ -1,0 +1,4 @@
+Task: (TDD Red) Add integration test asserting double chest inspection does not produce 'air' entries
+- Created DoubleChestAirDisplayInspectionTest.java in chestlogger-common
+- Added PaperDoubleChestInterceptionTest lore boundary test in chestlogger-paper
+- Confirmed Red phase failure
