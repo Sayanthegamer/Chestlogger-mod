@@ -50,4 +50,29 @@ class PaperDoubleChestInterceptionTest {
         assertThat(delta53.itemId()).isEqualTo("minecraft:diamond");
         assertThat(delta53.deltaQuantity()).isEqualTo(10);
     }
+
+    @Test
+    @DisplayName("Paper double chest item lore correctly tags right half for slot indices >= 27")
+    void testPaperDoubleChestLoreBoundary() {
+        SlotDelta leftDelta = new SlotDelta(5, "minecraft:diamond", 1, 0, 1, 0L);
+        com.chestlogger.event.TransactionLogEntry leftEntry = new com.chestlogger.event.TransactionLogEntry(
+                1L, System.currentTimeMillis(), java.util.UUID.randomUUID(),
+                com.chestlogger.event.ActionType.PLACE, com.chestlogger.event.ActorType.PLAYER,
+                java.util.UUID.randomUUID(), "Alex", "minecraft:overworld", 100L, List.of(leftDelta)
+        );
+
+        List<String> leftLore = PaperHistoryGuiModel.buildItemLore(leftEntry, 0, 54);
+        assertThat(leftLore).anyMatch(l -> l.contains("Left Half"));
+
+        SlotDelta rightDelta = new SlotDelta(35, "minecraft:emerald", 10, 0, 10, 0L);
+        com.chestlogger.event.TransactionLogEntry rightEntry = new com.chestlogger.event.TransactionLogEntry(
+                2L, System.currentTimeMillis(), java.util.UUID.randomUUID(),
+                com.chestlogger.event.ActionType.PLACE, com.chestlogger.event.ActorType.PLAYER,
+                java.util.UUID.randomUUID(), "Alex", "minecraft:overworld", 100L, List.of(rightDelta)
+        );
+
+        List<String> rightLore = PaperHistoryGuiModel.buildItemLore(rightEntry, 0, 54);
+        assertThat(rightLore).anyMatch(l -> l.contains("Right Half"));
+    }
 }
+
