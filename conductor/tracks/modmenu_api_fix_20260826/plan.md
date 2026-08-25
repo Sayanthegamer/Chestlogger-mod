@@ -1,0 +1,24 @@
+# Implementation Plan: Fix ModMenuApi Classpath Conflict Crash on Game Launch
+
+## Phase 1: Dependency Refactoring & Packaging Guard Test (TDD Red Phase)
+- [ ] Task: Create packaging guard test to detect bundled third-party classes in `chestlogger-fabric` [red-phase]
+  - [ ] Write a unit/integration test in `chestlogger-fabric` that inspects compiled classes / jar contents and asserts that no `com.terraformersmc.*` classes are packaged.
+- [ ] Task: Configure TerraformersMC repository and `modCompileOnly` dependency
+  - [ ] Add `https://maven.terraformersmc.com/releases/` repository in `chestlogger-fabric/build.gradle`.
+  - [ ] Add `modCompileOnly "com.terraformersmc:modmenu:20.0.1"` (or matching Minecraft 26.2 Mod Menu API) dependency.
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 2: Stub Removal & Clean Compilation (Green Phase)
+- [ ] Task: Remove stub ModMenu API source files from `chestlogger-fabric`
+  - [ ] Delete `chestlogger-fabric/src/main/java/com/terraformersmc/modmenu/api/ModMenuApi.java`.
+  - [ ] Delete `chestlogger-fabric/src/main/java/com/terraformersmc/modmenu/api/ConfigScreenFactory.java`.
+- [ ] Task: Verify `ChestLoggerModMenu` and update `FabricModMenuApiTest`
+  - [ ] Ensure `ChestLoggerModMenu` compiles cleanly against the official `ModMenuApi` dependency.
+  - [ ] Update `FabricModMenuApiTest` to validate `ChestLogConfigScreen` factory creation with official types.
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 3: Build Verification & Quality Gate
+- [ ] Task: Comprehensive `./gradlew check` and Artifact Packaging Verification
+  - [ ] Run full `./gradlew check` across all modules.
+  - [ ] Verify release jar artifact produces zero classpath conflicts on game launch.
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
