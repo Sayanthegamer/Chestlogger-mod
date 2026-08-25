@@ -1,0 +1,3 @@
+Task: (TDD Green) Verify and harden Paper & Common query handling
+- Added buildItemLore overload and prioritized effective slot index from SlotDelta
+- Validated PaperHistoryGuiModel and DoubleChestAirDisplayInspectionTest
