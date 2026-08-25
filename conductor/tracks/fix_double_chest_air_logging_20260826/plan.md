@@ -25,7 +25,7 @@
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) fb5f2b0
 
 
-## Phase 3: Paper 26.2 Parity & Inspection Air-Display Verification (`chestlogger-paper` & `chestlogger-common`)
+## Phase 3: Paper 26.2 Parity & Inspection Air-Display Verification (`chestlogger-paper` & `chestlogger-common`) [checkpoint: fd5d933]
 - [x] Task: (TDD Red) Add integration test asserting double chest inspection does not produce 'air' entries 40292e8
   - [x] Write tests asserting `QuerySessionManager` and `DisplayRecord` formatting with 54-slot transactions
   - [x] Write Paper double chest interaction test verifying events on both halves
@@ -34,7 +34,8 @@
   - [x] Validate `PaperChestEventListener` and `PaperHistoryGuiModel` for 54-slot double chest display
   - [x] Ensure query sessions render real item names and slot numbers 0–53 without air placeholders
   - [x] Run `:chestlogger-common:test` and `:chestlogger-paper:test`
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) fd5d933
+
 
 ## Phase 4: Full Multi-Project Verification & End-to-End Build
 - [ ] Task: Execute full clean test suite and build verification
