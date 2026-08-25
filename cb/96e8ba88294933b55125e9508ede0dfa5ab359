@@ -1,0 +1,3 @@
+Task: Create packaging guard test to detect bundled third-party classes in chestlogger-fabric [red-phase]
+
+Added FabricModMenuPackagingGuardTest to assert that com.terraformersmc.* classes are not packaged in the main classes output.
