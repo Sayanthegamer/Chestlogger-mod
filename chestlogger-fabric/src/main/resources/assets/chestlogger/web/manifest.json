@@ -1,5 +1,6 @@
 {
-  "name": "ChestLogger Dashboard",
+  "name": "ChestLogger Web Dashboard",
   "short_name": "ChestLogger",
-  "version": "2.6.3"
+  "version": "2.6.4",
+  "start_url": "/"
 }
