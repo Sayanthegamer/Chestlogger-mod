@@ -5,11 +5,11 @@
   - [x] Write tests simulating double chest `MenuProvider` and `CompoundContainer` menu opening
   - [x] Write tests verifying `ContainerContext` is populated with primary and secondary packed positions for double chests
   - [x] Verify tests fail before implementation
-- [ ] Task: (TDD Green) Fix `ServerPlayerMixin` and `AbstractContainerMenuMixin` for double chest support
-  - [ ] Update `ServerPlayerMixin.openMenu` to inspect `player.containerMenu.slots` and resolve `CompoundContainer` (via `CompoundContainerAccessor`)
-  - [ ] Ensure primary and secondary coordinates, dimension, and `ContainerType.CHEST` are properly assigned to `ContainerContext`
-  - [ ] Ensure `AbstractContainerMenuMixin` captures 54-slot snapshots and logs deltas across both block positions
-  - [ ] Run `:chestlogger-fabric:test` to verify all tests pass
+- [x] Task: (TDD Green) Fix `ServerPlayerMixin` and `AbstractContainerMenuMixin` for double chest support 2d00833
+  - [x] Update `ServerPlayerMixin.openMenu` to inspect `player.containerMenu.slots` and resolve `CompoundContainer` (via `CompoundContainerAccessor`)
+  - [x] Ensure primary and secondary coordinates, dimension, and `ContainerType.CHEST` are properly assigned to `ContainerContext`
+  - [x] Ensure `AbstractContainerMenuMixin` captures 54-slot snapshots and logs deltas across both block positions
+  - [x] Run `:chestlogger-fabric:test` to verify all tests pass
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 2: Hopper Automation Dual-Coordinate Logging (`chestlogger-fabric`)
