@@ -59,6 +59,6 @@
 - [x] **Track: Heavy Repository Maintenance, Version Sync & Release Preparation (v2.6.0)**
   *Link: [./tracks/repo_maintenance_v260_20260820/index.md](./tracks/repo_maintenance_v260_20260820/index.md)*
 
-- [ ] **Track: Fix Double Chest Transaction Logging & Air Display Bug**
+- [~] **Track: Fix Double Chest Transaction Logging & Air Display Bug**
   *Link: [./tracks/fix_double_chest_air_logging_20260826/index.md](./tracks/fix_double_chest_air_logging_20260826/index.md)*
 
