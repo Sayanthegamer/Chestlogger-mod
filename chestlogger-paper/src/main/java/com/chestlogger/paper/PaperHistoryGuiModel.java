@@ -79,9 +79,15 @@ public final class PaperHistoryGuiModel {
         return item;
     }
 
+    public static List<String> buildItemLore(TransactionLogEntry entry, int containerCapacity) {
+        SlotDelta delta = (entry.deltas() != null && !entry.deltas().isEmpty()) ? entry.deltas().get(0) : null;
+        return buildItemLore(entry, delta != null ? delta.slotIndex() : 0, containerCapacity);
+    }
+
     public static List<String> buildItemLore(TransactionLogEntry entry, int slotIndex, int containerCapacity) {
         List<String> lore = new ArrayList<>();
         SlotDelta delta = (entry.deltas() != null && !entry.deltas().isEmpty()) ? entry.deltas().get(0) : null;
+        int effectiveSlot = (delta != null) ? delta.slotIndex() : slotIndex;
         boolean isAddition = delta != null && delta.deltaQuantity() > 0;
 
         lore.add("§7Action: §f" + entry.actionType().name());
@@ -92,9 +98,9 @@ public final class PaperHistoryGuiModel {
             lore.add("§7Time: §f" + DATE_FORMAT.format(new Date(entry.timestampMs())));
         }
 
-        String slotText = "§7Slot: §f#" + slotIndex;
+        String slotText = "§7Slot: §f#" + effectiveSlot;
         if (containerCapacity == 54) {
-            slotText += (slotIndex < 27) ? " §b[Left Half]" : " §d[Right Half]";
+            slotText += (effectiveSlot < 27) ? " §b[Left Half]" : " §d[Right Half]";
         }
         lore.add(slotText);
 
@@ -102,6 +108,7 @@ public final class PaperHistoryGuiModel {
         lore.add("§7Pos: §b" + coords[0] + ", " + coords[1] + ", " + coords[2] + " (" + entry.dimension() + ")");
         return lore;
     }
+
 
     public static ItemStack createControlItem(Material material, String displayName, List<String> lore) {
         ItemStack item = new ItemStack(material);
