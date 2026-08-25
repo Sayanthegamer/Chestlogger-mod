@@ -1,0 +1,42 @@
+# Implementation Plan: Fix Double Chest Transaction Logging & Air Display Bug
+
+## Phase 1: Fabric 26.2 Container Context Resolution & 54-Slot Mixin Tracking (`chestlogger-fabric`)
+- [ ] Task: (TDD Red) Create test fixtures and unit tests for Fabric double chest container context resolution
+  - [ ] Write tests simulating double chest `MenuProvider` and `CompoundContainer` menu opening
+  - [ ] Write tests verifying `ContainerContext` is populated with primary and secondary packed positions for double chests
+  - [ ] Verify tests fail before implementation
+- [ ] Task: (TDD Green) Fix `ServerPlayerMixin` and `AbstractContainerMenuMixin` for double chest support
+  - [ ] Update `ServerPlayerMixin.openMenu` to inspect `player.containerMenu.slots` and resolve `CompoundContainer` (via `CompoundContainerAccessor`)
+  - [ ] Ensure primary and secondary coordinates, dimension, and `ContainerType.CHEST` are properly assigned to `ContainerContext`
+  - [ ] Ensure `AbstractContainerMenuMixin` captures 54-slot snapshots and logs deltas across both block positions
+  - [ ] Run `:chestlogger-fabric:test` to verify all tests pass
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 2: Hopper Automation Dual-Coordinate Logging (`chestlogger-fabric`)
+- [ ] Task: (TDD Red) Add unit tests for double chest hopper automation transfers
+  - [ ] Write tests simulating hopper insertion and extraction on `CompoundContainer`
+  - [ ] Verify transaction entries are generated for both linked block positions
+  - [ ] Confirm test failure on existing implementation
+- [ ] Task: (TDD Green) Update `HopperBlockEntityMixin` for dual-coordinate recording
+  - [ ] Modify `chestlogger$recordTransfer` to resolve both `container1` and `container2` coordinates when interacting with `CompoundContainer`
+  - [ ] Emit transaction logs for both positions
+  - [ ] Run `:chestlogger-fabric:test` to verify
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 3: Paper 26.2 Parity & Inspection Air-Display Verification (`chestlogger-paper` & `chestlogger-common`)
+- [ ] Task: (TDD Red) Add integration test asserting double chest inspection does not produce 'air' entries
+  - [ ] Write tests asserting `QuerySessionManager` and `DisplayRecord` formatting with 54-slot transactions
+  - [ ] Write Paper double chest interaction test verifying events on both halves
+  - [ ] Confirm red phase
+- [ ] Task: (TDD Green) Verify and harden Paper & Common query handling
+  - [ ] Validate `PaperChestEventListener` and `PaperHistoryGuiModel` for 54-slot double chest display
+  - [ ] Ensure query sessions render real item names and slot numbers 0–53 without air placeholders
+  - [ ] Run `:chestlogger-common:test` and `:chestlogger-paper:test`
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+
+## Phase 4: Full Multi-Project Verification & End-to-End Build
+- [ ] Task: Execute full clean test suite and build verification
+  - [ ] Run `./gradlew test` across all modules
+  - [ ] Run `./gradlew build` across all modules
+  - [ ] Verify all quality gates per `workflow.md`
+- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
