@@ -1,0 +1,4 @@
+Task: (TDD Green) Fix ServerPlayerMixin and AbstractContainerMenuMixin for double chest support
+- Created FabricContainerContextResolver to inspect player.containerMenu.slots for CompoundContainer
+- Unwrapped container1 and container2 block coordinates and assigned to ContainerContext
+- Updated ServerPlayerMixin to delegate to FabricContainerContextResolver
