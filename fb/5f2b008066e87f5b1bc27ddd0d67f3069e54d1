@@ -1,0 +1,4 @@
+Task: (TDD Green) Update HopperBlockEntityMixin for dual-coordinate recording
+- Added resolvePositions to FabricContainerContextResolver
+- Modified HopperBlockEntityMixin to resolve coordinates for both container1 and container2 when container is CompoundContainer
+- Emitted transaction events across all target positions
