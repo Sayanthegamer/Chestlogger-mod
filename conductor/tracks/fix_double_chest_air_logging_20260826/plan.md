@@ -13,7 +13,7 @@
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) 2d00833
 
 
-## Phase 2: Hopper Automation Dual-Coordinate Logging (`chestlogger-fabric`)
+## Phase 2: Hopper Automation Dual-Coordinate Logging (`chestlogger-fabric`) [checkpoint: fb5f2b0]
 - [x] Task: (TDD Red) Add unit tests for double chest hopper automation transfers d538854
   - [x] Write tests simulating hopper insertion and extraction on `CompoundContainer`
   - [x] Verify transaction entries are generated for both linked block positions
@@ -22,7 +22,8 @@
   - [x] Modify `chestlogger$recordTransfer` to resolve both `container1` and `container2` coordinates when interacting with `CompoundContainer`
   - [x] Emit transaction logs for both positions
   - [x] Run `:chestlogger-fabric:test` to verify
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) fb5f2b0
+
 
 ## Phase 3: Paper 26.2 Parity & Inspection Air-Display Verification (`chestlogger-paper` & `chestlogger-common`)
 - [ ] Task: (TDD Red) Add integration test asserting double chest inspection does not produce 'air' entries
