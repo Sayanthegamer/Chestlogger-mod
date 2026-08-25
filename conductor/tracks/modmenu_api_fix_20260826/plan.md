@@ -3,9 +3,9 @@
 ## Phase 1: Dependency Refactoring & Packaging Guard Test (TDD Red Phase)
 - [x] Task: Create packaging guard test to detect bundled third-party classes in `chestlogger-fabric` [red-phase] cb96e8b
   - [x] Write a unit/integration test in `chestlogger-fabric` that inspects compiled classes / jar contents and asserts that no `com.terraformersmc.*` classes are packaged.
-- [ ] Task: Configure TerraformersMC repository and `modCompileOnly` dependency
-  - [ ] Add `https://maven.terraformersmc.com/releases/` repository in `chestlogger-fabric/build.gradle`.
-  - [ ] Add `modCompileOnly "com.terraformersmc:modmenu:20.0.1"` (or matching Minecraft 26.2 Mod Menu API) dependency.
+- [x] Task: Configure TerraformersMC repository and `modCompileOnly` dependency 3792e7b
+  - [x] Add `https://maven.terraformersmc.com/releases/` repository in `chestlogger-fabric/build.gradle`.
+  - [x] Add `modCompileOnly "com.terraformersmc:modmenu:20.0.1"` (or matching Minecraft 26.2 Mod Menu API) dependency.
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 2: Stub Removal & Clean Compilation (Green Phase)
