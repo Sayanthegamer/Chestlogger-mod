@@ -37,9 +37,10 @@
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) fd5d933
 
 
-## Phase 4: Full Multi-Project Verification & End-to-End Build
-- [ ] Task: Execute full clean test suite and build verification
-  - [ ] Run `./gradlew test` across all modules
-  - [ ] Run `./gradlew build` across all modules
-  - [ ] Verify all quality gates per `workflow.md`
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+## Phase 4: Full Multi-Project Verification & End-to-End Build [checkpoint: fd5d933]
+- [x] Task: Execute full clean test suite and build verification b6d97fc
+  - [x] Run `./gradlew test` across all modules
+  - [x] Run `./gradlew build` across all modules
+  - [x] Verify all quality gates per `workflow.md`
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) fd5d933
+
