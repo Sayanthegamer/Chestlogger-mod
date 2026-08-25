@@ -16,6 +16,10 @@ repositories {
         name = 'Fabric'
         url = 'https://maven.fabricmc.net/'
     }
+    maven {
+        name = 'TerraformersMC'
+        url = 'https://maven.terraformersmc.com/releases/'
+    }
 }
 
 dependencies {
@@ -28,6 +32,10 @@ dependencies {
 
     // Fabric API
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // Mod Menu API (compile-time only, resolved at runtime when Mod Menu is installed)
+    compileOnly "com.terraformersmc:modmenu:20.0.1"
+    testImplementation "com.terraformersmc:modmenu:20.0.1"
 
     // High performance compression & buffers
     implementation "org.lz4:lz4-java:1.8.0"
