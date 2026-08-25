@@ -17,8 +17,8 @@
   - [x] Update `FabricModMenuApiTest` to validate `ChestLogConfigScreen` factory creation with official types.
 - [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) 8bb1c83
 
-## Phase 3: Build Verification & Quality Gate
+## Phase 3: Build Verification & Quality Gate [checkpoint: 8bb1c83]
 - [x] Task: Comprehensive `./gradlew check` and Artifact Packaging Verification 8bb1c83
   - [x] Run full `./gradlew check` across all modules.
   - [x] Verify release jar artifact produces zero classpath conflicts on game launch.
-- [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
+- [x] Task: Phase Verification & Checkpoint (Refer to workflow.md) 8bb1c83
