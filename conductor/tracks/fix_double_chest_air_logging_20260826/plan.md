@@ -18,10 +18,10 @@
   - [x] Write tests simulating hopper insertion and extraction on `CompoundContainer`
   - [x] Verify transaction entries are generated for both linked block positions
   - [x] Confirm test failure on existing implementation
-- [ ] Task: (TDD Green) Update `HopperBlockEntityMixin` for dual-coordinate recording
-  - [ ] Modify `chestlogger$recordTransfer` to resolve both `container1` and `container2` coordinates when interacting with `CompoundContainer`
-  - [ ] Emit transaction logs for both positions
-  - [ ] Run `:chestlogger-fabric:test` to verify
+- [x] Task: (TDD Green) Update `HopperBlockEntityMixin` for dual-coordinate recording fb5f2b0
+  - [x] Modify `chestlogger$recordTransfer` to resolve both `container1` and `container2` coordinates when interacting with `CompoundContainer`
+  - [x] Emit transaction logs for both positions
+  - [x] Run `:chestlogger-fabric:test` to verify
 - [ ] Task: Phase Verification & Checkpoint (Refer to workflow.md)
 
 ## Phase 3: Paper 26.2 Parity & Inspection Air-Display Verification (`chestlogger-paper` & `chestlogger-common`)
