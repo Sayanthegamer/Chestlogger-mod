@@ -1,0 +1,3 @@
+Task: Configure TerraformersMC repository and modCompileOnly dependency
+
+Configured TerraformersMC maven repository and compileOnly/testImplementation Mod Menu dependencies in chestlogger-fabric/build.gradle.
