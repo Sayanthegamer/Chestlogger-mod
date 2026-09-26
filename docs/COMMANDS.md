@@ -1,7 +1,7 @@
 # 📋 ChestLogger — Master Command Sheet & Placeholders Reference
 
 > **The Definitive Cheat Sheet for Players, Builders, Moderators & Administrators**  
-> *Compatible with Fabric Mod & Paper Plugin for Minecraft 26.2*  
+> *Compatible with Fabric Mod & Paper Plugin for Minecraft 26.2 (v2.6.4)*  
 > *Base Command Aliases: `/chestlog` or `/cl`*
 
 ---
@@ -43,6 +43,11 @@ When reading commands in this manual:
 ## 2. Player & Builder Commands (No Permissions Required)
 
 These commands can be run by **ANY player** on the server to protect their chests, manage friends, and inspect their own storage.
+
+### 📖 General & Help Commands
+| Command Syntax | Who Can Run | Description | Example Command |
+|---|---|---|---|
+| `/chestlog help` *(or `/cl help`)* | All Players / Admins | Displays the interactive, permission-filtered command directory and usage tips. | `/chestlog help` |
 
 ### 🛡️ Container Claiming & Transfers
 | Command Syntax | Who Can Run | Description | Example Command |
@@ -126,7 +131,8 @@ These commands allow administrators to execute **safe, non-destructive rollbacks
 ## 5. Configuration & Settings Commands
 
 Admins can customize ChestLogger in real-time without restarting the server.  
-*Paper Permission:* `chestlogger.admin` | *Fabric:* Op Level 2+
+*Paper Permission:* `chestlogger.admin` | *Fabric:* Op Level 2+  
+*💡 Fabric Client Tip:* If Mod Menu is installed, you can also access the configuration GUI directly via **Game Menu ➔ Mods ➔ ChestLogger ➔ Configure**!
 
 | Command Syntax | Description | Example Command |
 |---|---|---|

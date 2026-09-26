@@ -1,7 +1,7 @@
 # 📦 ChestLogger — Player & User Guide
 
 > **The Easy, Practical Guide for Server Players & Builders**  
-> *Protect your chests, share items safely with teammates, track stolen loot, and check your container history.*
+> *Protect your chests, share items safely with teammates, track stolen loot, and check your container history (v2.6.4).*
 
 ---
 
@@ -182,6 +182,8 @@ ChestLogger includes an item tracking system that lets you view the entire histo
 
 | Command | Shorthand | What It Does |
 |---|---|---|
+| `/chestlog help` | `/cl help` | Display formatted command directory and player help |
+| `/chestlog i` | `/cl i` | Toggle click-inspection mode (Left-click for chat, Right-click for GUI) |
 | `/chestlog claim` | `/cl claim` | Claim ownership of the container you are looking at |
 | `/chestlog claim <radius>` | `/cl claim <radius>` | Mass-claim all containers around you (up to 16 blocks) |
 | `/chestlog transfer <player>` | `/cl transfer <player>` | Transfer ownership of your container to another player |

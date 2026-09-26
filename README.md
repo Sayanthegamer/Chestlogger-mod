@@ -84,7 +84,7 @@ Both platforms share identical binary `.clog` log formatting, spatial index layo
 
 ## 🛡️ Smart Theft & Raid Detection Engine
 
-ChestLogger 2.6.1 features an intelligent, context-aware anti-theft and raid detection engine that distinguishes legitimate cooperative gameplay from malicious griefing and looting in sub-20ms latency.
+ChestLogger 2.6.4 features an intelligent, context-aware anti-theft and raid detection engine that distinguishes legitimate cooperative gameplay from malicious griefing and looting in sub-20ms latency.
 
 ### Core Security Heuristics:
 - **Container Ownership Model**: Ground-truth container ownership is automatically established via `CONTAINER_PLACE` transactions. Unclaimed world-gen containers default to wilderness.

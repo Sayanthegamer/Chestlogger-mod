@@ -1,7 +1,7 @@
 # 📦 ChestLogger — Complete Master Guide & Technical Reference
 
 > **The Definitive Manual for Server Administrators, Moderators, and Developers**  
-> *Target Platforms: Fabric Mod & Paper Plugin for Minecraft 26.2 (Pure Java 25)*
+> *Target Platforms: Fabric Mod & Paper Plugin for Minecraft 26.2 (v2.6.4 / Pure Java 25)*
 
 ---
 
@@ -17,7 +17,7 @@
 9. [In-Game Configuration & Hot-Reload Suite](#9-in-game-configuration--hot-reload-suite)
 10. [Discord Webhook Security Alerts](#10-discord-webhook-security-alerts)
 11. [Embedded Web Admin Dashboard & REST API](#11-embedded-web-admin-dashboard--rest-api)
-12. [Operational Moderator Playbooks (Real-World Scenarios)](#12-operational-moderator-playbooks-real-world-scenarios)
+12: [Operational Moderator Playbooks (Real-World Scenarios)](#12-operational-moderator-playbooks-real-world-scenarios)
 
 ---
 
@@ -111,6 +111,7 @@ ChestLogger is built from the ground up to provide zero-tick-lag container trans
 ```
                                   COMMAND TREE OVERVIEW
 /chestlog (or /cl)
+  ├── help ─────────────┴── (Display interactive, permission-filtered command help)
   ├── i / inspect ──────┬── [none] (Toggle inspect click mode)
   │                     ├── <x> <y> <z> [page]
   │                     └── <x> <y> <z> <player> [page]
@@ -119,6 +120,7 @@ ChestLogger is built from the ground up to provide zero-tick-lag container trans
   │                     └── <x> <y> <z> [slot] (Trace item in container slot)
   ├── claim ────────────┬── [none] (Claim targeted container)
   │                     └── <radius> (1-32) (Admin batch claim)
+  ├── transfer ─────────┴── <player> (Transfer container claim ownership)
   ├── unclaim ──────────┴── (Remove claim on targeted container)
   ├── trust ────────────┬── <player> (Trust teammate to access your containers)
   ├── untrust ──────────┼── <player> (Revoke trust)
@@ -138,15 +140,17 @@ ChestLogger is built from the ground up to provide zero-tick-lag container trans
 ### Full Permission & Execution Table
 | Command Syntax | Permission (Paper) | Environment | Description |
 |---|---|---|---|
+| `/chestlog help` | *(Default: All)* | Player / Console | Display interactive, permission-filtered command directory. |
 | `/chestlog i` | `chestlogger.inspect` | Player Only | Toggle click inspection mode on/off. |
 | `/chestlog inspect <x> <y> <z> [page]` | `chestlogger.inspect` | Player / Console | Paginated transaction history for container at `(X,Y,Z)`. |
 | `/chestlog inspect <x> <y> <z> <player> [page]` | `chestlogger.inspect` | Player / Console | Filter container history at `(X,Y,Z)` for `<player>`. |
 | `/chestlog wand` | `chestlogger.inspect` | Player / Console | View configured wand item name and controls. |
-| `/chestlog trace` *(or `trace hand`)* | `chestlogger.inspect` | Player Only | Reconstruct provenance for item in main hand. |
-| `/chestlog trace <x> <y> <z> [slot]` | `chestlogger.inspect` | Player / Console | Reconstruct provenance for item in container slot. |
-| `/chestlog claim` | *(Default: All)* | Player Only | Claim ownership of targeted container. |
-| `/chestlog claim <radius>` | `chestlogger.admin` | Player Only | Batch claim all containers within `<radius>` blocks. |
-| `/chestlog unclaim` | *(Default: All)* | Player Only | Remove claim on targeted container. |
+| `/chestlog trace` *(or `trace hand`)* | `chestlogger.trace` | Player Only | Reconstruct provenance for item in main hand. |
+| `/chestlog trace <x> <y> <z> [slot]` | `chestlogger.trace` | Player / Console | Reconstruct provenance for item in container slot (0–53). |
+| `/chestlog claim` | `chestlogger.claim` | Player Only | Claim ownership of targeted container. |
+| `/chestlog claim <radius>` | `chestlogger.claim` | Player Only | Batch claim all containers within `<radius>` blocks (Players: 1–16, Admins: 1–32). |
+| `/chestlog transfer <player>` | `chestlogger.claim` | Player Only | Transfer container claim ownership to another player. |
+| `/chestlog unclaim` | `chestlogger.claim` | Player Only | Remove claim on targeted container. |
 | `/chestlog trust <player>` | `chestlogger.trust` | Player Only | Trust a player to exempt them from theft alerts. |
 | `/chestlog untrust <player>` | `chestlogger.trust` | Player Only | Revoke trust from a player. |
 | `/chestlog trustlist` | `chestlogger.trust` | Player Only | Display all players you currently trust. |
@@ -360,6 +364,10 @@ Admins can configure ChestLogger in real-time via GUI or CLI without restarting 
 /chestlog config set web_enabled true
 /chestlog config set web_port 8080
 ```
+
+### Fabric Mod Menu Integration
+On Fabric clients with Operator permissions, administrators can also launch the configuration interface directly from the pause screen:  
+**Game Menu ➔ Mods ➔ ChestLogger ➔ Configure** (requires the Mod Menu mod).
 
 ---
 
