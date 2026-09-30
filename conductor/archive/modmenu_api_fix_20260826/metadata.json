@@ -1,8 +1,0 @@
-{
-  "trackId": "modmenu_api_fix_20260826",
-  "type": "Bug",
-  "status": "complete",
-  "title": "Fix ModMenuApi Classpath Conflict Crash on Game Launch",
-  "createdAt": "2026-08-26T00:04:00+05:30",
-  "updatedAt": "2026-08-26T00:28:00+05:30"
-}
