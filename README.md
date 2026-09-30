@@ -4,13 +4,13 @@
 
 # 📦 ChestLogger
 
-**High-Performance, Zero-Blocking Container Audit, Rollback, Item Provenance & Smart Theft Detection System for Minecraft 26.2**
+**High-Performance, Zero-Blocking Container Audit, Rollback, Item Provenance & Smart Theft Detection System for Minecraft 26.3**
 ### ⚡ Dual Server Releases: Fabric Mod & Paper Plugin
 
 [![Build & Test](https://img.shields.io/github/actions/workflow/status/Sayanthegamer/Chestlogger-mod/ci.yml?branch=master&style=for-the-badge&logo=github&label=Build%20%26%20Test)](https://github.com/Sayanthegamer/Chestlogger-mod/actions)
-[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.2-blue?style=for-the-badge&logo=minecraft)](https://papermc.io/)
-[![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-0.19.3%2B-blueviolet?style=for-the-badge)](https://fabricmc.net/)
-[![Paper API](https://img.shields.io/badge/Paper-26.2-green?style=for-the-badge)](https://papermc.io/)
+[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.3-blue?style=for-the-badge&logo=minecraft)](https://papermc.io/)
+[![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-0.19.5-blueviolet?style=for-the-badge)](https://fabricmc.net/)
+[![Paper API](https://img.shields.io/badge/Paper-26.3-green?style=for-the-badge)](https://papermc.io/)
 [![Java Version](https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk)](https://openjdk.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
@@ -22,7 +22,7 @@
 
 ## ✨ Why ChestLogger?
 
-ChestLogger is an ultra-fast, zero-lag container transaction tracker, anti-griefing system, smart theft detection suite, and item provenance engine built natively for **Minecraft 26.2** on **Fabric** and **Paper**. It records every player action (pickup, placement, shift-click, drag, hotbar swap, inventory sync) and automation interaction (hoppers, hopper minecarts, droppers, golems) across chests, trapped chests, barrels, double chests, and shulker boxes with zero blocking I/O on the main server thread.
+ChestLogger is an ultra-fast, zero-lag container transaction tracker, anti-griefing system, smart theft detection suite, and item provenance engine built natively for **Minecraft 26.3** on **Fabric** and **Paper**. It records every player action (pickup, placement, shift-click, drag, hotbar swap, inventory sync) and automation interaction (hoppers, hopper minecarts, droppers, golems) across chests, trapped chests, barrels, double chests, and shulker boxes with zero blocking I/O on the main server thread.
 
 | Feature | 📦 ChestLogger (Fabric & Paper) | 📜 Traditional SQL Loggers |
 |---|---|---|
@@ -43,8 +43,8 @@ ChestLogger provides two independent, native server platform releases sharing a 
 
 | Target Platform | Package Artifact | Subproject | Requirements |
 |---|---|---|---|
-| **Fabric 26.2 Mod** | `chestlogger-fabric-2.6.4.jar` | `:chestlogger-fabric` | Fabric Loader 0.19.3+, Fabric API, Java 25 |
-| **Paper 26.2 Plugin** | `chestlogger-paper-2.6.4.jar` | `:chestlogger-paper` | Paper 26.2 Server, Java 25 |
+| **Fabric 26.3 Mod** | `chestlogger-fabric-2.7.0.jar` | `:chestlogger-fabric` | Fabric Loader 0.19.5, Fabric API, Java 25 |
+| **Paper 26.3 Plugin** | `chestlogger-paper-2.7.0.jar` | `:chestlogger-paper` | Paper 26.3 Server, Java 25 |
 
 Both platforms share identical binary `.clog` log formatting, spatial index layout (`.cidx`), recovery behavior, item provenance resolution, smart theft evaluation, and rollback compensation algorithms. Logs generated on a Paper server can be directly inspected or restored on a Fabric server and vice-versa.
 
@@ -185,13 +185,13 @@ curl -H "X-ChestLogger-Auth: YOUR_SECRET_TOKEN" \
 ## 📦 Installation
 
 ### Fabric Server / Client
-1. Download `chestlogger-fabric-2.6.4.jar` from [**Releases**](https://github.com/Sayanthegamer/Chestlogger-mod/releases).
+1. Download `chestlogger-fabric-2.7.0.jar` from [**Releases**](https://github.com/Sayanthegamer/Chestlogger-mod/releases).
 2. Place into your server or client `mods/` directory.
-3. Requires Fabric API for 26.2.
+3. Requires Fabric API for 26.3.
 4. *(Optional Client)* Supports **Mod Menu** with official brand icon, rich metadata, and direct in-game configuration UI access.
 
 ### Paper Server
-1. Download `chestlogger-paper-2.6.4.jar` from [**Releases**](https://github.com/Sayanthegamer/Chestlogger-mod/releases).
+1. Download `chestlogger-paper-2.7.0.jar` from [**Releases**](https://github.com/Sayanthegamer/Chestlogger-mod/releases).
 2. Place into your server `plugins/` directory.
 3. Restart or reload Paper server.
 

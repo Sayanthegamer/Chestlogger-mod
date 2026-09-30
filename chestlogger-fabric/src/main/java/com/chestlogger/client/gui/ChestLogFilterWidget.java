@@ -129,7 +129,7 @@ public class ChestLogFilterWidget extends AbstractWidget {
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
         if (playerBox.isFocused() || itemBox.isFocused()) {
-            if (event.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER || event.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER) {
+            if (event.isConfirmation()) {
                 applyFilter();
                 return true;
             }

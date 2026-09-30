@@ -1,7 +1,7 @@
 # 📋 ChestLogger — Master Command Sheet & Placeholders Reference
 
 > **The Definitive Cheat Sheet for Players, Builders, Moderators & Administrators**  
-> *Compatible with Fabric Mod & Paper Plugin for Minecraft 26.2 (v2.6.4)*  
+> *Compatible with Fabric Mod & Paper Plugin for Minecraft 26.3 (v2.7.0)*  
 > *Base Command Aliases: `/chestlog` or `/cl`*
 
 ---
