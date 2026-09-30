@@ -6,13 +6,16 @@ import com.chestlogger.event.TransactionLogEntry;
 import com.chestlogger.index.IndexQueryFilter;
 import com.chestlogger.query.PagedResult;
 import com.chestlogger.query.QuerySessionManager;
+import com.chestlogger.command.ChestLoggerCommands;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.NameAndId;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -110,8 +113,19 @@ public final class ChestLogNetworking {
                         try {
                             IndexQueryFilter.Builder builder = IndexQueryFilter.builder()
                                     .dimension(payload.dimension())
-                                    .exactBlockPos(payload.packedBlockPos())
                                     .limit(1000);
+
+                            BlockPos bp = new BlockPos(
+                                    BlockPosUtil.unpackX(payload.packedBlockPos()),
+                                    BlockPosUtil.unpackY(payload.packedBlockPos()),
+                                    BlockPosUtil.unpackZ(payload.packedBlockPos())
+                            );
+                            Long partnerPacked = ChestLoggerCommands.findDoubleChestPartner(player.level(), bp);
+                            if (partnerPacked != null) {
+                                builder.exactBlockPositions(Set.of(payload.packedBlockPos(), partnerPacked));
+                            } else {
+                                builder.exactBlockPos(payload.packedBlockPos());
+                            }
 
                             if (payload.filterItem() != null && !payload.filterItem().isBlank()) {
                                 builder.itemId(payload.filterItem().trim());

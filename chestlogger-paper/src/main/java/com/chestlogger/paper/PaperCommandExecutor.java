@@ -162,11 +162,16 @@ public final class PaperCommandExecutor implements CommandExecutor, TabCompleter
 
         plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
-                IndexQueryFilter filter = IndexQueryFilter.builder()
-                        .exactBlockPos(packedPos)
+                Long partnerPos = findDoubleChestPartner(targetBlock);
+                IndexQueryFilter.Builder filterBuilder = IndexQueryFilter.builder()
                         .dimension(dim)
-                        .limit(100)
-                        .build();
+                        .limit(100);
+                if (partnerPos != null) {
+                    filterBuilder.exactBlockPositions(Set.of(packedPos, partnerPos));
+                } else {
+                    filterBuilder.exactBlockPos(packedPos);
+                }
+                IndexQueryFilter filter = filterBuilder.build();
                 PagedResult<TransactionLogEntry> result = queryEngine.queryPaged(filter, finalPage, 10);
 
                 plugin.getServer().getScheduler().runTask(plugin, () -> {
@@ -220,12 +225,17 @@ public final class PaperCommandExecutor implements CommandExecutor, TabCompleter
 
         plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
-                IndexQueryFilter filter = IndexQueryFilter.builder()
-                        .exactBlockPos(packedPos)
+                Long partnerPos = findDoubleChestPartner(targetBlock);
+                IndexQueryFilter.Builder filterBuilder = IndexQueryFilter.builder()
                         .dimension(dim)
                         .timeRange(minTime, Long.MAX_VALUE)
-                        .limit(500)
-                        .build();
+                        .limit(500);
+                if (partnerPos != null) {
+                    filterBuilder.exactBlockPositions(Set.of(packedPos, partnerPos));
+                } else {
+                    filterBuilder.exactBlockPos(packedPos);
+                }
+                IndexQueryFilter filter = filterBuilder.build();
                 List<TransactionLogEntry> history = queryEngine.fetchRecords(filter);
 
                 plugin.getServer().getScheduler().runTask(plugin, () -> {

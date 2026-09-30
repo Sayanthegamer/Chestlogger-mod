@@ -141,7 +141,23 @@ public abstract class HopperBlockEntityMixin {
             targetPositions.add(0L);
         }
 
-        for (Long pos : targetPositions) {
+        if (targetPositions.size() >= 2) {
+            long p1 = targetPositions.get(0);
+            long p2 = targetPositions.get(1);
+            com.chestlogger.container.ContainerContext ctx = com.chestlogger.container.FabricContainerContextResolver.createDoubleChestContext(
+                    dimension, p1, p2, "Large Chest"
+            );
+            ChestLoggerMod.getTracker().processTransaction(
+                    pre,
+                    post,
+                    actionType,
+                    actorType,
+                    null,
+                    actorName,
+                    ctx
+            );
+        } else {
+            long pos = targetPositions.isEmpty() ? 0L : targetPositions.get(0);
             ChestLoggerMod.getTracker().processTransaction(
                     pre,
                     post,

@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -37,7 +38,7 @@ public class ChestLogProvenanceScreen extends Screen {
 
     // Hover Tooltips
     private ItemStack hoveredItemTooltip = null;
-    private Component hoveredTooltip = null;
+    private List<Component> hoveredTooltipLines = null;
     private int tooltipMouseX = 0;
     private int tooltipMouseY = 0;
 
@@ -64,7 +65,7 @@ public class ChestLogProvenanceScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         this.hoveredItemTooltip = null;
-        this.hoveredTooltip = null;
+        this.hoveredTooltipLines = null;
 
         // 1. Background Panel
         renderPanelBackground(graphics);
@@ -89,8 +90,8 @@ public class ChestLogProvenanceScreen extends Screen {
         // 6. Hovered tooltips
         if (hoveredItemTooltip != null && !hoveredItemTooltip.isEmpty()) {
             graphics.setTooltipForNextFrame(this.font, hoveredItemTooltip, tooltipMouseX, tooltipMouseY);
-        } else if (hoveredTooltip != null) {
-            graphics.setTooltipForNextFrame(hoveredTooltip, tooltipMouseX, tooltipMouseY);
+        } else if (hoveredTooltipLines != null && !hoveredTooltipLines.isEmpty()) {
+            graphics.setComponentTooltipForNextFrame(this.font, hoveredTooltipLines, tooltipMouseX, tooltipMouseY);
         }
     }
 
@@ -236,10 +237,15 @@ public class ChestLogProvenanceScreen extends Screen {
 
             if (isHovered) {
                 int[] coords = BlockPosUtil.unpack(node.packedPos());
-                String notesText = (node.notes() != null && !node.notes().isBlank()) ? "\n§8" + node.notes() : "";
-                this.hoveredTooltip = Component.literal(String.format("§eStep #%d: §f%s\n§7Actor: §b%s §8(%s)\n§7Delta: §f%s §7%s\n§7Pos: §b%d, %d, %d §8(%s)%s",
-                        node.stepIndex() + 1, node.actionType(), node.actorName(), node.actorType(),
-                        deltaStr, node.itemId(), coords[0], coords[1], coords[2], node.dimension(), notesText));
+                List<Component> lines = new ArrayList<>();
+                lines.add(Component.literal(String.format("§eStep #%d: §f%s", node.stepIndex() + 1, formatActionName(node.actionType()))));
+                lines.add(Component.literal(String.format("§7Actor: §b%s §8(%s)", node.actorName(), node.actorType())));
+                lines.add(Component.literal(String.format("§7Delta: %s §7%s", deltaStr, node.itemId())));
+                lines.add(Component.literal(String.format("§7Pos: §b%d, %d, %d §8(%s)", coords[0], coords[1], coords[2], cleanDimensionName(node.dimension()))));
+                if (node.notes() != null && !node.notes().isBlank()) {
+                    lines.add(Component.literal("§8" + node.notes()));
+                }
+                this.hoveredTooltipLines = lines;
                 this.tooltipMouseX = mouseX;
                 this.tooltipMouseY = mouseY;
             }
@@ -329,5 +335,15 @@ public class ChestLogProvenanceScreen extends Screen {
     private static String truncate(String text, int maxLength) {
         if (text == null) return "";
         return text.length() > maxLength ? text.substring(0, maxLength - 1) + "…" : text;
+    }
+
+    private static String cleanDimensionName(String dimension) {
+        if (dimension == null) return "Overworld";
+        return switch (dimension) {
+            case "minecraft:overworld" -> "Overworld";
+            case "minecraft:the_nether" -> "The Nether";
+            case "minecraft:the_end" -> "The End";
+            default -> dimension.replace("minecraft:", "");
+        };
     }
 }

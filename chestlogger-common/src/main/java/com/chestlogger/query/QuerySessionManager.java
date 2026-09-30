@@ -1,5 +1,6 @@
 package com.chestlogger.query;
 
+import com.chestlogger.event.ActionType;
 import com.chestlogger.event.SlotDelta;
 import com.chestlogger.event.TransactionLogEntry;
 
@@ -56,6 +57,22 @@ public final class QuerySessionManager {
                 long entryPos = entry.packedBlockPos() != 0L ? entry.packedBlockPos() : packedBlockPos;
 
                 if (entry.deltas().isEmpty()) {
+                    String resolvedItem;
+                    int deltaQty;
+                    int slotIndex;
+                    if (entry.actionType() == ActionType.CONTAINER_PLACE) {
+                        resolvedItem = resolveContainerItemId(containerType);
+                        deltaQty = 1;
+                        slotIndex = -1;
+                    } else if (entry.actionType() == ActionType.CONTAINER_BREAK) {
+                        resolvedItem = resolveContainerItemId(containerType);
+                        deltaQty = -1;
+                        slotIndex = -1;
+                    } else {
+                        resolvedItem = "minecraft:air";
+                        deltaQty = 0;
+                        slotIndex = 0;
+                    }
                     displayRecords.add(new DisplayRecord(
                             entry.sequenceId(),
                             entry.timestampMs(),
@@ -63,9 +80,9 @@ public final class QuerySessionManager {
                             actorName,
                             entry.actorType().getWireId(),
                             entry.actionType().getWireId(),
-                            0,
-                            "minecraft:air",
-                            0,
+                            slotIndex,
+                            resolvedItem,
+                            deltaQty,
                             0L,
                             entryDim,
                             entryPos
@@ -166,5 +183,22 @@ public final class QuerySessionManager {
             this.lastAccessTimeMs = lastAccessTimeMs;
             this.pageSize = pageSize;
         }
+    }
+
+    public static String resolveContainerItemId(String containerType) {
+        if (containerType == null || containerType.isBlank()) {
+            return "minecraft:chest";
+        }
+        String clean = containerType.trim().toLowerCase(Locale.ROOT);
+        if (clean.startsWith("minecraft:")) {
+            return clean;
+        }
+        if (clean.contains("double chest") || clean.equals("chest")) {
+            return "minecraft:chest";
+        }
+        if (clean.contains("trapped")) {
+            return "minecraft:trapped_chest";
+        }
+        return "minecraft:" + clean.replace(" ", "_");
     }
 }

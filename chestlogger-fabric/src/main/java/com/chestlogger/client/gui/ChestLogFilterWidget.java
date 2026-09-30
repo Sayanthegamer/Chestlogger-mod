@@ -118,22 +118,69 @@ public class ChestLogFilterWidget extends AbstractWidget {
     }
 
     @Override
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean isHovered) {
-        if (playerBox.mouseClicked(event, isHovered)) return true;
-        if (itemBox.mouseClicked(event, isHovered)) return true;
-        if (btnFilter.mouseClicked(event, isHovered)) return true;
-        if (btnClear.mouseClicked(event, isHovered)) return true;
-        return super.mouseClicked(event, isHovered);
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+        boolean playerClicked = playerBox.mouseClicked(event, doubleClick);
+        boolean itemClicked = itemBox.mouseClicked(event, doubleClick);
+
+        playerBox.setFocused(playerClicked);
+        itemBox.setFocused(itemClicked);
+
+        if (playerClicked || itemClicked) {
+            return true;
+        }
+
+        if (btnFilter.mouseClicked(event, doubleClick)) {
+            playerBox.setFocused(false);
+            itemBox.setFocused(false);
+            return true;
+        }
+        if (btnClear.mouseClicked(event, doubleClick)) {
+            playerBox.setFocused(false);
+            itemBox.setFocused(false);
+            return true;
+        }
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+        if (playerBox.mouseReleased(event)) return true;
+        if (itemBox.mouseReleased(event)) return true;
+        if (btnFilter.mouseReleased(event)) return true;
+        if (btnClear.mouseReleased(event)) return true;
+        return super.mouseReleased(event);
+    }
+
+    @Override
+    public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dragX, double dragY) {
+        if (playerBox.mouseDragged(event, dragX, dragY)) return true;
+        if (itemBox.mouseDragged(event, dragX, dragY)) return true;
+        return super.mouseDragged(event, dragX, dragY);
+    }
+
+    @Override
+    public void setFocused(boolean focused) {
+        super.setFocused(focused);
+        if (!focused) {
+            playerBox.setFocused(false);
+            itemBox.setFocused(false);
+        }
     }
 
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
-        if (playerBox.isFocused() || itemBox.isFocused()) {
+        if (playerBox.isFocused()) {
             if (event.isConfirmation()) {
                 applyFilter();
                 return true;
             }
             if (playerBox.keyPressed(event)) return true;
+        }
+        if (itemBox.isFocused()) {
+            if (event.isConfirmation()) {
+                applyFilter();
+                return true;
+            }
             if (itemBox.keyPressed(event)) return true;
         }
         return super.keyPressed(event);
@@ -141,9 +188,16 @@ public class ChestLogFilterWidget extends AbstractWidget {
 
     @Override
     public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
-        if (playerBox.charTyped(event)) return true;
-        if (itemBox.charTyped(event)) return true;
+        if (playerBox.isFocused() && playerBox.charTyped(event)) return true;
+        if (itemBox.isFocused() && itemBox.charTyped(event)) return true;
         return super.charTyped(event);
+    }
+
+    @Override
+    public boolean preeditUpdated(net.minecraft.client.input.PreeditEvent event) {
+        if (playerBox.isFocused() && playerBox.preeditUpdated(event)) return true;
+        if (itemBox.isFocused() && itemBox.preeditUpdated(event)) return true;
+        return super.preeditUpdated(event);
     }
 
     @Override

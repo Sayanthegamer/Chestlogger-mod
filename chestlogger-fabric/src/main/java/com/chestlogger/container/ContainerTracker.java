@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -101,6 +102,98 @@ public final class ContainerTracker {
         );
 
         return eventQueue.offer(entry);
+    }
+
+    /**
+     * Creates and enqueues transaction records respecting single and double container partitions.
+     * For double containers, deltas are cleanly attributed to the physical half (slots < 27 to primary,
+     * slots >= 27 to secondary) to eliminate duplication and preserve exact per-block history.
+     */
+    public boolean processTransaction(
+            ContainerSnapshot pre,
+            ContainerSnapshot post,
+            ActionType actionType,
+            ActorType actorType,
+            UUID actorUuid,
+            String actorName,
+            ContainerContext context
+    ) {
+        if (context == null) {
+            return false;
+        }
+
+        List<SlotDelta> deltas = pre.diff(post);
+        if (deltas.isEmpty()) {
+            return false;
+        }
+
+        if (context.secondaryPackedPos() == null) {
+            long seq = sequenceGenerator.getAndIncrement();
+            TransactionLogEntry entry = new TransactionLogEntry(
+                    seq,
+                    System.currentTimeMillis(),
+                    UUID.randomUUID(),
+                    actionType,
+                    actorType,
+                    actorUuid,
+                    actorName,
+                    context.dimension(),
+                    context.packedBlockPos(),
+                    deltas
+            );
+            return eventQueue.offer(entry);
+        }
+
+        // Double container: partition deltas between primary half (slots 0..26) and secondary half (slots 27..53)
+        List<SlotDelta> primaryDeltas = new ArrayList<>();
+        List<SlotDelta> secondaryDeltas = new ArrayList<>();
+        for (SlotDelta delta : deltas) {
+            if (delta.slotIndex() < 27) {
+                primaryDeltas.add(delta);
+            } else {
+                secondaryDeltas.add(delta);
+            }
+        }
+
+        UUID txId = UUID.randomUUID();
+        long now = System.currentTimeMillis();
+        boolean offered = false;
+
+        if (!primaryDeltas.isEmpty()) {
+            long seq = sequenceGenerator.getAndIncrement();
+            TransactionLogEntry primaryEntry = new TransactionLogEntry(
+                    seq,
+                    now,
+                    txId,
+                    actionType,
+                    actorType,
+                    actorUuid,
+                    actorName,
+                    context.dimension(),
+                    context.packedBlockPos(),
+                    primaryDeltas
+            );
+            offered |= eventQueue.offer(primaryEntry);
+        }
+
+        if (!secondaryDeltas.isEmpty()) {
+            long seq = sequenceGenerator.getAndIncrement();
+            TransactionLogEntry secondaryEntry = new TransactionLogEntry(
+                    seq,
+                    now,
+                    txId,
+                    actionType,
+                    actorType,
+                    actorUuid,
+                    actorName,
+                    context.dimension(),
+                    context.secondaryPackedPos(),
+                    secondaryDeltas
+            );
+            offered |= eventQueue.offer(secondaryEntry);
+        }
+
+        return offered;
     }
 
     public TransactionEventQueue getEventQueue() {

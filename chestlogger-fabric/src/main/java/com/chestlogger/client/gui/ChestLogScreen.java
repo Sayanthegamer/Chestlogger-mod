@@ -352,9 +352,14 @@ public class ChestLogScreen extends Screen {
             graphics.text(font, "§7" + actionName, getColumnX(2), textY, 0xFFAAAAAA);
 
             // 4. Slot Column
-            String slotStr = record.slotIndex() >= 27
-                    ? String.format("§8#%02d§7R", record.slotIndex())
-                    : String.format("§8#%02d§8L", record.slotIndex());
+            String slotStr;
+            if (record.slotIndex() < 0) {
+                slotStr = "§8--";
+            } else if (record.slotIndex() >= 27) {
+                slotStr = String.format("§8#%02d§7R", record.slotIndex());
+            } else {
+                slotStr = String.format("§8#%02d§8L", record.slotIndex());
+            }
             graphics.text(font, slotStr, getColumnX(3), textY, 0xFF777777);
 
             // 5. Item Column (Icon + Name)
@@ -384,7 +389,7 @@ public class ChestLogScreen extends Screen {
                 deltaStr = String.valueOf(delta);
                 deltaColor = 0xFFFF5555; // Bright Red
             } else {
-                deltaStr = "0";
+                deltaStr = "§8--";
                 deltaColor = 0xFFAAAAAA;
             }
             graphics.text(font, deltaStr, getColumnX(5), textY, deltaColor);
@@ -448,6 +453,11 @@ public class ChestLogScreen extends Screen {
             case HOPPER_INSERT -> "Hopper In";
             case DROP_FROM_SLOT -> "Drop";
             case ROLLBACK_COMPENSATION -> "Rollback";
+            case CONTAINER_PLACE -> "Placed";
+            case CONTAINER_BREAK -> "Broken";
+            case CONTAINER_OPEN -> "Open";
+            case CONTAINER_CLOSE -> "Close";
+            case CRAFTER_CRAFT -> "Craft";
             default -> "Unknown";
         };
     }

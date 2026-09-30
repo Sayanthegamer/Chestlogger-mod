@@ -14,15 +14,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 class FabricHopperDoubleChestIntegrationTest {
 
     @Test
-    @DisplayName("Should generate dual transaction records for both double chest halves on hopper transfer")
+    @DisplayName("Should attribute hopper transfer to the exact physical half without duplicating records")
     void testHopperTransferLogsBothHalves() {
         TransactionEventQueue queue = new TransactionEventQueue(100);
         ContainerTracker tracker = new ContainerTracker(queue, 1L);
 
         long leftPos = BlockPosUtil.pack(100, 64, 200);
         long rightPos = BlockPosUtil.pack(101, 64, 200);
-        List<Long> targetPositions = List.of(leftPos, rightPos);
         String dimension = "minecraft:overworld";
+
+        ContainerContext context = FabricContainerContextResolver.createDoubleChestContext(dimension, leftPos, rightPos, "Large Chest");
 
         ContainerSnapshot pre = new ContainerSnapshot(54);
         pre.setSlot(0, "minecraft:iron_ingot", 10, 0L);
@@ -30,24 +31,21 @@ class FabricHopperDoubleChestIntegrationTest {
         ContainerSnapshot post = new ContainerSnapshot(54);
         post.setSlot(0, "minecraft:iron_ingot", 9, 0L);
 
-        // Record transfer for all target positions
-        for (Long pos : targetPositions) {
-            tracker.processTransaction(
-                    pre, post, ActionType.HOPPER_EXTRACT, ActorType.HOPPER_BLOCK,
-                    null, "hopper", dimension, pos
-            );
-        }
+        // Record transfer using double chest context
+        tracker.processTransaction(
+                pre, post, ActionType.HOPPER_EXTRACT, ActorType.HOPPER_BLOCK,
+                null, "hopper", context
+        );
 
-        assertThat(queue.getDepth()).isEqualTo(2);
+        // Exactly 1 record created for left half, no duplicate created for right half
+        assertThat(queue.getDepth()).isEqualTo(1);
 
         List<TransactionLogEntry> drained = new ArrayList<>();
-        queue.drain(drained, 2);
+        queue.drain(drained, 1);
 
-        assertThat(drained).hasSize(2);
+        assertThat(drained).hasSize(1);
         assertThat(drained.get(0).packedBlockPos()).isEqualTo(leftPos);
-        assertThat(drained.get(1).packedBlockPos()).isEqualTo(rightPos);
         assertThat(drained.get(0).deltas().get(0).deltaQuantity()).isEqualTo(-1);
-        assertThat(drained.get(1).deltas().get(0).deltaQuantity()).isEqualTo(-1);
     }
 
     @Test

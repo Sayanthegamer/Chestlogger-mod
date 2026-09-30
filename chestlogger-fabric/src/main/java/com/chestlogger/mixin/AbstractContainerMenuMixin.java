@@ -67,18 +67,15 @@ public abstract class AbstractContainerMenuMixin implements MenuContainerAccesso
             ContainerSnapshot postSnapshot = ContainerTracker.capture(container);
             ActionType actionType = chestlogger$mapClickType(clickType, button);
 
-            for (Long pos : chestlogger$context.allPositions()) {
-                ChestLoggerMod.getTracker().processTransaction(
-                        chestlogger$preSnapshot,
-                        postSnapshot,
-                        actionType,
-                        ActorType.PLAYER,
-                        serverPlayer.getUUID(),
-                        serverPlayer.getScoreboardName(),
-                        chestlogger$context.dimension(),
-                        pos
-                );
-            }
+            ChestLoggerMod.getTracker().processTransaction(
+                    chestlogger$preSnapshot,
+                    postSnapshot,
+                    actionType,
+                    ActorType.PLAYER,
+                    serverPlayer.getUUID(),
+                    serverPlayer.getScoreboardName(),
+                    chestlogger$context
+            );
         }
         chestlogger$preSnapshot = null;
     }

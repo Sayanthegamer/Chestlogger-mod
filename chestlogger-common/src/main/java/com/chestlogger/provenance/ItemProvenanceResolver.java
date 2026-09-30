@@ -37,6 +37,7 @@ public class ItemProvenanceResolver {
      */
     public ProvenanceGraph resolveProvenance(
             long packedPos,
+            Long secondaryPackedPos,
             String dimension,
             String itemId,
             long metadataFingerprint,
@@ -67,8 +68,37 @@ public class ItemProvenanceResolver {
         if (metadataFingerprint != 0L) {
             return resolveNonFungible(packedPos, effectiveDim, itemId, metadataFingerprint, allRecords, effectiveMaxHops, effectiveTimeWindow);
         } else {
-            return resolveCommodity(packedPos, effectiveDim, itemId, allRecords, effectiveMaxHops, effectiveTimeWindow);
+            return resolveCommodity(packedPos, secondaryPackedPos, effectiveDim, itemId, allRecords, effectiveMaxHops, effectiveTimeWindow);
         }
+    }
+
+    /**
+     * Resolves provenance using default max hops (50) and default time window (7 days), supporting partner containers.
+     */
+    public ProvenanceGraph resolveProvenance(
+            long packedPos,
+            Long secondaryPackedPos,
+            String dimension,
+            String itemId,
+            long metadataFingerprint,
+            QueryEngine queryEngine
+    ) throws IOException {
+        return resolveProvenance(packedPos, secondaryPackedPos, dimension, itemId, metadataFingerprint, queryEngine, DEFAULT_MAX_HOPS, DEFAULT_MAX_TIME_WINDOW_MS);
+    }
+
+    /**
+     * Resolves provenance using default max hops (50) and default time window (7 days).
+     */
+    public ProvenanceGraph resolveProvenance(
+            long packedPos,
+            String dimension,
+            String itemId,
+            long metadataFingerprint,
+            QueryEngine queryEngine,
+            int maxHops,
+            long maxTimeWindowMs
+    ) throws IOException {
+        return resolveProvenance(packedPos, null, dimension, itemId, metadataFingerprint, queryEngine, maxHops, maxTimeWindowMs);
     }
 
     /**
@@ -81,7 +111,7 @@ public class ItemProvenanceResolver {
             long metadataFingerprint,
             QueryEngine queryEngine
     ) throws IOException {
-        return resolveProvenance(packedPos, dimension, itemId, metadataFingerprint, queryEngine, DEFAULT_MAX_HOPS, DEFAULT_MAX_TIME_WINDOW_MS);
+        return resolveProvenance(packedPos, null, dimension, itemId, metadataFingerprint, queryEngine, DEFAULT_MAX_HOPS, DEFAULT_MAX_TIME_WINDOW_MS);
     }
 
     /**
@@ -173,6 +203,7 @@ public class ItemProvenanceResolver {
 
     private ProvenanceGraph resolveCommodity(
             long targetPackedPos,
+            Long secondaryPackedPos,
             String dimension,
             String itemId,
             List<TransactionLogEntry> allRecords,
@@ -217,10 +248,25 @@ public class ItemProvenanceResolver {
         playerEvents.values().forEach(list -> list.sort(comp));
         automationEvents.values().forEach(list -> list.sort(comp));
 
-        // Determine seed transactions
-        List<TransactionLogEntry> seedEntries = targetPackedPos != 0L
-                ? containerEvents.get(targetPackedPos)
-                : commodityRecords;
+        // Determine seed transactions across primary and secondary positions
+        List<TransactionLogEntry> seedEntries;
+        if (targetPackedPos != 0L) {
+            seedEntries = new ArrayList<>();
+            List<TransactionLogEntry> primary = containerEvents.get(targetPackedPos);
+            if (primary != null) seedEntries.addAll(primary);
+            if (secondaryPackedPos != null && secondaryPackedPos != 0L) {
+                List<TransactionLogEntry> secondary = containerEvents.get(secondaryPackedPos);
+                if (secondary != null) {
+                    for (TransactionLogEntry e : secondary) {
+                        if (!seedEntries.contains(e)) {
+                            seedEntries.add(e);
+                        }
+                    }
+                }
+            }
+        } else {
+            seedEntries = commodityRecords;
+        }
 
         if (seedEntries == null || seedEntries.isEmpty()) {
             return ProvenanceGraph.empty(itemId, targetPackedPos);

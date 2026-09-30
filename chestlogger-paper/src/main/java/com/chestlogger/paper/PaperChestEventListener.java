@@ -119,31 +119,7 @@ public final class PaperChestEventListener implements Listener {
         plugin.getServer().getScheduler().runTask(plugin, () -> {
             List<SlotSnapshot> afterSlots = snapshotInventorySlots(topInv);
             List<SlotDelta> deltas = PaperInventoryDeltaCalculator.calculateSlotDiff(beforeSlots, afterSlots);
-
-            if (!deltas.isEmpty()) {
-                UUID txId = UUID.randomUUID();
-                long now = System.currentTimeMillis();
-
-                for (Location loc : locs) {
-                    if (loc == null || loc.getWorld() == null) continue;
-                    long pos = BlockPosUtil.pack(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
-                    String dim = loc.getWorld().getName();
-
-                    TransactionLogEntry entry = new TransactionLogEntry(
-                            sequenceGenerator.incrementAndGet(),
-                            now,
-                            txId,
-                            actionType,
-                            ActorType.PLAYER,
-                            player.getUniqueId(),
-                            player.getName(),
-                            dim,
-                            pos,
-                            deltas
-                    );
-                    eventQueue.offer(entry);
-                }
-            }
+            recordTransaction(locs, actionType, player, deltas);
         });
     }
 
@@ -159,32 +135,89 @@ public final class PaperChestEventListener implements Listener {
         plugin.getServer().getScheduler().runTask(plugin, () -> {
             List<SlotSnapshot> afterSlots = snapshotInventorySlots(topInv);
             List<SlotDelta> deltas = PaperInventoryDeltaCalculator.calculateSlotDiff(beforeSlots, afterSlots);
-
-            if (!deltas.isEmpty()) {
-                UUID txId = UUID.randomUUID();
-                long now = System.currentTimeMillis();
-
-                for (Location loc : locs) {
-                    if (loc == null || loc.getWorld() == null) continue;
-                    long pos = BlockPosUtil.pack(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
-                    String dim = loc.getWorld().getName();
-
-                    TransactionLogEntry entry = new TransactionLogEntry(
-                            sequenceGenerator.incrementAndGet(),
-                            now,
-                            txId,
-                            ActionType.PLACE,
-                            ActorType.PLAYER,
-                            player.getUniqueId(),
-                            player.getName(),
-                            dim,
-                            pos,
-                            deltas
-                    );
-                    eventQueue.offer(entry);
-                }
-            }
+            recordTransaction(locs, ActionType.PLACE, player, deltas);
         });
+    }
+
+    private void recordTransaction(
+            List<Location> locs,
+            ActionType actionType,
+            HumanEntity player,
+            List<SlotDelta> deltas
+    ) {
+        if (locs == null || locs.isEmpty() || deltas == null || deltas.isEmpty()) return;
+
+        UUID txId = UUID.randomUUID();
+        long now = System.currentTimeMillis();
+
+        if (locs.size() == 1) {
+            Location loc = locs.get(0);
+            if (loc != null && loc.getWorld() != null) {
+                long pos = BlockPosUtil.pack(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
+                TransactionLogEntry entry = new TransactionLogEntry(
+                        sequenceGenerator.incrementAndGet(),
+                        now,
+                        txId,
+                        actionType,
+                        ActorType.PLAYER,
+                        player.getUniqueId(),
+                        player.getName(),
+                        loc.getWorld().getName(),
+                        pos,
+                        deltas
+                );
+                eventQueue.offer(entry);
+            }
+            return;
+        }
+
+        // Double container: partition deltas between primary half (slots 0..26) and secondary half (slots 27..53)
+        List<SlotDelta> primaryDeltas = new ArrayList<>();
+        List<SlotDelta> secondaryDeltas = new ArrayList<>();
+        for (SlotDelta delta : deltas) {
+            if (delta.slotIndex() < 27) {
+                primaryDeltas.add(delta);
+            } else {
+                secondaryDeltas.add(delta);
+            }
+        }
+
+        Location loc1 = locs.get(0);
+        Location loc2 = locs.get(1);
+
+        if (!primaryDeltas.isEmpty() && loc1 != null && loc1.getWorld() != null) {
+            long pos1 = BlockPosUtil.pack(loc1.getBlockX(), loc1.getBlockY(), loc1.getBlockZ());
+            TransactionLogEntry entry1 = new TransactionLogEntry(
+                    sequenceGenerator.incrementAndGet(),
+                    now,
+                    txId,
+                    actionType,
+                    ActorType.PLAYER,
+                    player.getUniqueId(),
+                    player.getName(),
+                    loc1.getWorld().getName(),
+                    pos1,
+                    primaryDeltas
+            );
+            eventQueue.offer(entry1);
+        }
+
+        if (!secondaryDeltas.isEmpty() && loc2 != null && loc2.getWorld() != null) {
+            long pos2 = BlockPosUtil.pack(loc2.getBlockX(), loc2.getBlockY(), loc2.getBlockZ());
+            TransactionLogEntry entry2 = new TransactionLogEntry(
+                    sequenceGenerator.incrementAndGet(),
+                    now,
+                    txId,
+                    actionType,
+                    ActorType.PLAYER,
+                    player.getUniqueId(),
+                    player.getName(),
+                    loc2.getWorld().getName(),
+                    pos2,
+                    secondaryDeltas
+            );
+            eventQueue.offer(entry2);
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

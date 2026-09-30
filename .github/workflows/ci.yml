@@ -49,15 +49,22 @@ jobs:
         run: ./gradlew check --stacktrace
 
       - name: Build Release Binaries
-        run: ./gradlew build --stacktrace
+        run: |
+          # 1. Build default targets (Fabric & Paper 26.3)
+          ./gradlew build --stacktrace
+          
+          # 2. Build 26.2 targets (Fabric & Paper)
+          ./gradlew :chestlogger-fabric:assemble -Pminecraft_version=26.2 -Pfabric_version=0.157.0+26.2 -Ploader_version=0.19.3 --stacktrace
+          ./gradlew :chestlogger-paper:assemble -Ppaper_version=26.2 --stacktrace
+          
+          # 3. Collect all release distribution jars into build/release/
+          ./gradlew releaseDistribution
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: chestlogger-binaries
-          path: |
-            chestlogger-fabric/build/libs/*.jar
-            chestlogger-paper/build/libs/*.jar
+          path: build/release/*.jar
           retention-days: 30
 
       - name: Publish GitHub Release
@@ -65,13 +72,12 @@ jobs:
         run: |
           TAG_NAME="${GITHUB_REF#refs/tags/}"
           if [ "$TAG_NAME" = "$GITHUB_REF" ]; then
-            TAG_NAME="v2.6.4"
+            TAG_NAME="v2.7.0"
           fi
           echo "Publishing release for tag: $TAG_NAME"
           gh release create "$TAG_NAME" \
-            chestlogger-fabric/build/libs/*.jar \
-            chestlogger-paper/build/libs/*.jar \
+            build/release/*.jar \
             --title "Release $TAG_NAME" \
-            --generate-notes || gh release upload "$TAG_NAME" chestlogger-fabric/build/libs/*.jar chestlogger-paper/build/libs/*.jar --clobber
+            --generate-notes || gh release upload "$TAG_NAME" build/release/*.jar --clobber
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

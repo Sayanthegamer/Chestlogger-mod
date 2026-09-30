@@ -3,7 +3,8 @@ plugins {
     id 'maven-publish'
 }
 
-version = project.mod_version
+def paperCompat = project.findProperty('paper_version') ?: '26.3'
+version = "${project.mod_version}+${paperCompat}"
 group = project.maven_group
 
 base {

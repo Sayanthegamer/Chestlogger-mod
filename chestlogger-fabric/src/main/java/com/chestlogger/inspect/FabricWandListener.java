@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -160,11 +161,17 @@ public final class FabricWandListener {
             return;
         }
 
-        IndexQueryFilter filter = IndexQueryFilter.builder()
+        IndexQueryFilter.Builder filterBuilder = IndexQueryFilter.builder()
                 .dimension(dim)
-                .exactBlockPos(packed)
-                .limit(100)
-                .build();
+                .limit(100);
+
+        Long partnerPacked = ChestLoggerCommands.findDoubleChestPartner(player.level(), pos);
+        if (partnerPacked != null) {
+            filterBuilder.exactBlockPositions(Set.of(packed, partnerPacked));
+        } else {
+            filterBuilder.exactBlockPos(packed);
+        }
+        IndexQueryFilter filter = filterBuilder.build();
 
         try {
             PagedResult<TransactionLogEntry> paged = engine.queryPaged(filter, 1, 6);
@@ -192,11 +199,17 @@ public final class FabricWandListener {
         BlockEntity be = player.level().getBlockEntity(pos);
         String containerType = (be != null) ? be.getBlockState().getBlock().getName().getString() : "Container";
 
-        IndexQueryFilter filter = IndexQueryFilter.builder()
+        IndexQueryFilter.Builder filterBuilder = IndexQueryFilter.builder()
                 .dimension(dim)
-                .exactBlockPos(packed)
-                .limit(1000)
-                .build();
+                .limit(1000);
+
+        Long partnerPacked = ChestLoggerCommands.findDoubleChestPartner(player.level(), pos);
+        if (partnerPacked != null) {
+            filterBuilder.exactBlockPositions(Set.of(packed, partnerPacked));
+        } else {
+            filterBuilder.exactBlockPos(packed);
+        }
+        IndexQueryFilter filter = filterBuilder.build();
 
         try {
             List<TransactionLogEntry> allMatches = engine.fetchRecords(filter);

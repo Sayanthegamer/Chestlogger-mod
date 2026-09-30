@@ -69,4 +69,38 @@ class QuerySessionManagerTest {
         sessionManager.invalidate(queryId);
         assertThat(sessionManager.hasSession(queryId)).isFalse();
     }
+
+    @Test
+    @DisplayName("Should resolve container item and delta +1 for CONTAINER_PLACE with empty deltas")
+    void testContainerPlaceEmptyDeltasResolution() {
+        QuerySessionManager sessionManager = new QuerySessionManager(25);
+        UUID queryId = UUID.randomUUID();
+        UUID player = UUID.randomUUID();
+        long pos = BlockPosUtil.pack(10, 64, -20);
+        String dim = "minecraft:overworld";
+
+        TransactionLogEntry placeEntry = new TransactionLogEntry(
+                1L,
+                1723849000000L,
+                UUID.randomUUID(),
+                ActionType.CONTAINER_PLACE,
+                ActorType.PLAYER,
+                player,
+                "Butter_offline",
+                dim,
+                pos,
+                List.of()
+        );
+
+        PagedResult<DisplayRecord> page = sessionManager.createSession(
+                queryId, "Chest", dim, pos, List.of(placeEntry), 1
+        );
+
+        assertThat(page.items()).hasSize(1);
+        DisplayRecord record = page.items().get(0);
+        assertThat(record.actionType()).isEqualTo(ActionType.CONTAINER_PLACE.getWireId());
+        assertThat(record.itemId()).isEqualTo("minecraft:chest");
+        assertThat(record.quantityDelta()).isEqualTo(1);
+        assertThat(record.slotIndex()).isEqualTo(-1);
+    }
 }

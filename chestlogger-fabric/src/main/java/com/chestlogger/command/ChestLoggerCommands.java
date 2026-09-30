@@ -288,9 +288,15 @@ public final class ChestLoggerCommands {
 
             IndexQueryFilter.Builder builder = IndexQueryFilter.builder()
                     .dimension(dim)
-                    .exactBlockPos(packed)
                     .timeRange(minTime, Long.MAX_VALUE)
                     .limit(500);
+
+            Long partner = findDoubleChestPartner(source.getLevel(), pos);
+            if (partner != null) {
+                builder.exactBlockPositions(Set.of(packed, partner));
+            } else {
+                builder.exactBlockPos(packed);
+            }
 
             if (filterPlayer != null) {
                 builder.actorUuid(filterPlayer);
@@ -355,8 +361,14 @@ public final class ChestLoggerCommands {
 
             IndexQueryFilter.Builder filterBuilder = IndexQueryFilter.builder()
                     .dimension(dim)
-                    .exactBlockPos(packed)
                     .timeRange(minTime, Long.MAX_VALUE);
+
+            Long partner = findDoubleChestPartner(source.getLevel(), pos);
+            if (partner != null) {
+                filterBuilder.exactBlockPositions(Set.of(packed, partner));
+            } else {
+                filterBuilder.exactBlockPos(packed);
+            }
 
             if (targetPlayer != null) {
                 filterBuilder.actorUuid(targetPlayer);
@@ -419,8 +431,14 @@ public final class ChestLoggerCommands {
 
             IndexQueryFilter.Builder filterBuilder = IndexQueryFilter.builder()
                     .dimension(dim)
-                    .exactBlockPos(packed)
                     .timeRange(minTime, Long.MAX_VALUE);
+
+            Long partner = findDoubleChestPartner(source.getLevel(), pos);
+            if (partner != null) {
+                filterBuilder.exactBlockPositions(Set.of(packed, partner));
+            } else {
+                filterBuilder.exactBlockPos(packed);
+            }
 
             if (pending.targetPlayer() != null) {
                 filterBuilder.actorUuid(pending.targetPlayer());
@@ -564,7 +582,15 @@ public final class ChestLoggerCommands {
     private static int executeTracePos(CommandSourceStack source, BlockPos pos, int slotIndex) {
         try {
             BlockEntity be = source.getLevel().getBlockEntity(pos);
-            if (!(be instanceof Container container)) {
+            net.minecraft.world.level.block.state.BlockState state = source.getLevel().getBlockState(pos);
+            Container container = null;
+            if (state.getBlock() instanceof net.minecraft.world.level.block.ChestBlock chest) {
+                container = net.minecraft.world.level.block.ChestBlock.getContainer(chest, state, source.getLevel(), pos, true);
+            } else if (be instanceof Container bc) {
+                container = bc;
+            }
+
+            if (container == null) {
                 source.sendFailure(Component.literal(String.format("Block at (%d, %d, %d) is not a container.", pos.getX(), pos.getY(), pos.getZ())));
                 return 0;
             }
@@ -589,13 +615,17 @@ public final class ChestLoggerCommands {
             long packedPos = BlockPosUtil.pack(pos.getX(), pos.getY(), pos.getZ());
             String dim = source.getLevel().dimension().identifier().toString();
 
+            Long partner = findDoubleChestPartner(source.getLevel(), pos);
+            long seedPos = (slotIndex >= 27 && partner != null) ? partner : packedPos;
+            Long secondarySeed = (slotIndex >= 27 && partner != null) ? packedPos : partner;
+
             source.sendSuccess(() -> Component.literal(String.format("§6[ChestLogger] Resolving provenance trace for §e%s§6 at (%d, %d, %d) slot %d...",
                     itemId, pos.getX(), pos.getY(), pos.getZ(), slotIndex)), false);
 
             CompletableFuture.runAsync(() -> {
                 try {
                     ItemProvenanceResolver resolver = new ItemProvenanceResolver();
-                    ProvenanceGraph graph = resolver.resolveProvenance(packedPos, dim, itemId, finalFingerprint, ChestLoggerMod.getQueryEngine());
+                    ProvenanceGraph graph = resolver.resolveProvenance(seedPos, secondarySeed, dim, itemId, finalFingerprint, ChestLoggerMod.getQueryEngine());
 
                     source.getServer().execute(() -> {
                         sendProvenanceResults(source, graph);

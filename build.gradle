@@ -12,3 +12,20 @@ subprojects {
         mavenCentral()
     }
 }
+
+tasks.register('releaseDistribution', Copy) {
+    group = 'distribution'
+    description = 'Collects all versioned distribution jars into build/release/ for Modrinth/CurseForge/GitHub release.'
+
+    dependsOn ':chestlogger-fabric:jar', ':chestlogger-paper:jar'
+
+    from(project(':chestlogger-fabric').layout.buildDirectory.dir('libs')) {
+        include "*-fabric-${project.mod_version}+*.jar"
+        exclude '*-sources.jar'
+    }
+    from(project(':chestlogger-paper').layout.buildDirectory.dir('libs')) {
+        include "*-paper-${project.mod_version}+*.jar"
+        exclude '*-sources.jar'
+    }
+    into layout.buildDirectory.dir('release')
+}

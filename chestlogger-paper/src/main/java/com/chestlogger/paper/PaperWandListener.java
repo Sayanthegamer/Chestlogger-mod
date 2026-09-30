@@ -24,6 +24,8 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
+import java.util.Set;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -135,11 +137,16 @@ public final class PaperWandListener implements Listener {
 
         plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
-                IndexQueryFilter filter = IndexQueryFilter.builder()
-                        .exactBlockPos(pos)
+                Long partnerPos = PaperCommandExecutor.findDoubleChestPartner(block);
+                IndexQueryFilter.Builder filterBuilder = IndexQueryFilter.builder()
                         .dimension(dim)
-                        .limit(100)
-                        .build();
+                        .limit(100);
+                if (partnerPos != null) {
+                    filterBuilder.exactBlockPositions(Set.of(pos, partnerPos));
+                } else {
+                    filterBuilder.exactBlockPos(pos);
+                }
+                IndexQueryFilter filter = filterBuilder.build();
 
                 PagedResult<TransactionLogEntry> paged = queryEngine.queryPaged(filter, 1, 6);
                 plugin.getServer().getScheduler().runTask(plugin, () -> {
@@ -168,11 +175,16 @@ public final class PaperWandListener implements Listener {
 
         plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
             try {
-                IndexQueryFilter filter = IndexQueryFilter.builder()
-                        .exactBlockPos(pos)
+                Long partnerPos = PaperCommandExecutor.findDoubleChestPartner(block);
+                IndexQueryFilter.Builder filterBuilder = IndexQueryFilter.builder()
                         .dimension(dim)
-                        .limit(500)
-                        .build();
+                        .limit(500);
+                if (partnerPos != null) {
+                    filterBuilder.exactBlockPositions(Set.of(pos, partnerPos));
+                } else {
+                    filterBuilder.exactBlockPos(pos);
+                }
+                IndexQueryFilter filter = filterBuilder.build();
 
                 List<TransactionLogEntry> matches = queryEngine.fetchRecords(filter);
                 int capacity = 27;
