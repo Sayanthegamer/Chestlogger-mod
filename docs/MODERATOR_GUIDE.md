@@ -1,7 +1,7 @@
 # 📦 ChestLogger — Complete Master Guide & Technical Reference
 
 > **The Definitive Manual for Server Administrators, Moderators, and Developers**  
-> *Target Platforms: Fabric Mod & Paper Plugin for Minecraft 26.3 (v2.7.0 / Pure Java 25)*
+> *Target Platforms: Fabric Mod & Paper Plugin for Minecraft 26.2 & 26.3 (v2.7.0 / Pure Java 25)*
 
 ---
 

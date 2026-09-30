@@ -1,7 +1,7 @@
 # 📦 ChestLogger — Player & User Guide
 
 > **The Easy, Practical Guide for Server Players & Builders**  
-> *Protect your chests, share items safely with teammates, track stolen loot, and check your container history (v2.7.0).*
+> *Protect your chests, share items safely with teammates, track stolen loot, and check your container history on Minecraft 26.2 & 26.3 (v2.7.0).*
 
 ---
 

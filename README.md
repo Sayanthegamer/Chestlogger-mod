@@ -4,13 +4,13 @@
 
 # 📦 ChestLogger
 
-**High-Performance, Zero-Blocking Container Audit, Rollback, Item Provenance & Smart Theft Detection System for Minecraft 26.3**
+**High-Performance, Zero-Blocking Container Audit, Rollback, Item Provenance & Smart Theft Detection System for Minecraft 26.3 & 26.2**
 ### ⚡ Dual Server Releases: Fabric Mod & Paper Plugin
 
 [![Build & Test](https://img.shields.io/github/actions/workflow/status/Sayanthegamer/Chestlogger-mod/ci.yml?branch=master&style=for-the-badge&logo=github&label=Build%20%26%20Test)](https://github.com/Sayanthegamer/Chestlogger-mod/actions)
-[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.3-blue?style=for-the-badge&logo=minecraft)](https://papermc.io/)
-[![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-0.19.5-blueviolet?style=for-the-badge)](https://fabricmc.net/)
-[![Paper API](https://img.shields.io/badge/Paper-26.3-green?style=for-the-badge)](https://papermc.io/)
+[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.2%20%7C%2026.3-blue?style=for-the-badge&logo=minecraft)](https://papermc.io/)
+[![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-0.19.3%20%7C%200.19.5-blueviolet?style=for-the-badge)](https://fabricmc.net/)
+[![Paper API](https://img.shields.io/badge/Paper-26.2%20%7C%2026.3-green?style=for-the-badge)](https://papermc.io/)
 [![Java Version](https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk)](https://openjdk.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
@@ -22,7 +22,7 @@
 
 ## ✨ Why ChestLogger?
 
-ChestLogger is an ultra-fast, zero-lag container transaction tracker, anti-griefing system, smart theft detection suite, and item provenance engine built natively for **Minecraft 26.3** on **Fabric** and **Paper**. It records every player action (pickup, placement, shift-click, drag, hotbar swap, inventory sync) and automation interaction (hoppers, hopper minecarts, droppers, golems) across chests, trapped chests, barrels, double chests, and shulker boxes with zero blocking I/O on the main server thread.
+ChestLogger is an ultra-fast, zero-lag container transaction tracker, anti-griefing system, smart theft detection suite, and item provenance engine built natively for **Minecraft 26.3 & 26.2** on **Fabric** and **Paper**. It records every player action (pickup, placement, shift-click, drag, hotbar swap, inventory sync) and automation interaction (hoppers, hopper minecarts, droppers, golems) across chests, trapped chests, barrels, double chests, and shulker boxes with zero blocking I/O on the main server thread.
 
 | Feature | 📦 ChestLogger (Fabric & Paper) | 📜 Traditional SQL Loggers |
 |---|---|---|
@@ -39,12 +39,14 @@ ChestLogger is an ultra-fast, zero-lag container transaction tracker, anti-grief
 
 ## 🚀 Platform Matrix
 
-ChestLogger provides two independent, native server platform releases sharing a 100% pure-Java common core:
+ChestLogger provides release distributions built for both Minecraft 26.3 and 26.2, sharing a 100% pure-Java common core:
 
 | Target Platform | Package Artifact | Subproject | Requirements |
 |---|---|---|---|
-| **Fabric 26.3 Mod** | `chestlogger-fabric-2.7.0.jar` | `:chestlogger-fabric` | Fabric Loader 0.19.5, Fabric API, Java 25 |
-| **Paper 26.3 Plugin** | `chestlogger-paper-2.7.0.jar` | `:chestlogger-paper` | Paper 26.3 Server, Java 25 |
+| **Fabric 26.3 Mod** | `chestlogger-fabric-2.7.0+26.3.jar` | `:chestlogger-fabric` | Fabric Loader $\ge 0.19.5$, Fabric API, Java 25 |
+| **Fabric 26.2 Mod** | `chestlogger-fabric-2.7.0+26.2.jar` | `:chestlogger-fabric` | Fabric Loader $\ge 0.19.3$, Fabric API, Java 25 |
+| **Paper 26.3 Plugin** | `chestlogger-paper-2.7.0+26.3.jar` | `:chestlogger-paper` | Paper 26.3 Server, Java 25 |
+| **Paper 26.2 Plugin** | `chestlogger-paper-2.7.0+26.2.jar` | `:chestlogger-paper` | Paper 26.2 Server, Java 25 |
 
 Both platforms share identical binary `.clog` log formatting, spatial index layout (`.cidx`), recovery behavior, item provenance resolution, smart theft evaluation, and rollback compensation algorithms. Logs generated on a Paper server can be directly inspected or restored on a Fabric server and vice-versa.
 
@@ -84,7 +86,7 @@ Both platforms share identical binary `.clog` log formatting, spatial index layo
 
 ## 🛡️ Smart Theft & Raid Detection Engine
 
-ChestLogger 2.6.4 features an intelligent, context-aware anti-theft and raid detection engine that distinguishes legitimate cooperative gameplay from malicious griefing and looting in sub-20ms latency.
+ChestLogger v2.7.0 features an intelligent, context-aware anti-theft and raid detection engine that distinguishes legitimate cooperative gameplay from malicious griefing and looting in sub-20ms latency.
 
 ### Core Security Heuristics:
 - **Container Ownership Model**: Ground-truth container ownership is automatically established via `CONTAINER_PLACE` transactions. Unclaimed world-gen containers default to wilderness.
